@@ -11,6 +11,7 @@ type NavLinkProps = {
   children: ReactNode;
   className?: string;
   onNavigate?: () => void;
+  showBrackets?: boolean;
 };
 
 export default function NavLink({
@@ -18,6 +19,7 @@ export default function NavLink({
   children,
   className = "",
   onNavigate,
+  showBrackets = true,
 }: NavLinkProps) {
   const pathname = usePathname();
   const isActive =
@@ -31,7 +33,7 @@ export default function NavLink({
       className={`group relative inline-flex items-center justify-center focus-visible:outline-none ${className}`}
     >
       {children}
-      <CornerBrackets active={isActive} />
+      {showBrackets && <CornerBrackets active={isActive} />}
     </Link>
   );
 }

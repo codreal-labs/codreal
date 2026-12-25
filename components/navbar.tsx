@@ -6,13 +6,13 @@ import NavLink from "./nav-link";
 export default function Navbar() {
   return (
     <header className="w-full">
-      <div className="relative mx-auto flex w-full max-w-site items-center justify-between px-6 py-7 sm:px-8 lg:px-10">
-        <NavLink href="/" className="p-2">
+      <div className="relative mx-auto flex w-full max-w-[976px] items-center justify-between px-6 py-6 sm:px-8 lg:px-0">
+        <NavLink href="/" className="p-0" showBrackets={false}>
           <Image
             src="/logo.svg"
             alt="Codreal"
-            width={140}
-            height={29}
+            width={112}
+            height={23}
             priority
           />
         </NavLink>
