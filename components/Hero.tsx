@@ -1,15 +1,9 @@
 import Link from "next/link";
-import { Instrument_Serif, Space_Grotesk } from "next/font/google";
+import { Space_Grotesk } from "next/font/google";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   weight: "variable",
-});
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: "italic",
 });
 
 function FeatheredLines() {
@@ -34,104 +28,148 @@ function FeatheredLines() {
 
 export default function Hero() {
   return (
-    <section
-      className="flex flex-1 items-end overflow-x-clip bg-background text-[#141311]"
-      style={{
-        backgroundImage:
-          "repeating-linear-gradient(to right, rgba(0, 0, 0, 0.06) 0 1px, transparent 1px 95px)",
-      }}
-    >
+    <section className="overflow-x-clip bg-background text-[#141311]">
       <style>{`
         @keyframes codreal-hero-selection-grow {
           0% {
             transform: scaleX(0);
             opacity: 1;
           }
-          13.04% {
+          26% {
             transform: scaleX(0);
             opacity: 1;
-            animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+            animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
           }
-          39.13% {
+          84% {
             transform: scaleX(1);
             opacity: 1;
-          }
-          78.26% {
-            transform: scaleX(1);
-            opacity: 1;
-            animation-timing-function: ease-in-out;
-          }
-          86.96% {
-            transform: scaleX(1);
-            opacity: 0;
           }
           100% {
-            transform: scaleX(0);
-            opacity: 0;
+            transform: scaleX(1);
+            opacity: 1;
           }
         }
 
         @keyframes codreal-hero-selection-pointer {
           0% {
-            left: calc(100% + 0.2em);
-            top: calc(50% + 0.3em);
-            opacity: 1;
-            animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+            left: calc(100% + 0.35em);
+            top: calc(100% + 0.05em);
+            opacity: 0;
+            animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
           }
-          7.61% {
+          16% {
             left: 0;
-            top: calc(50% - 6px);
+            top: 52%;
             opacity: 1;
             animation-timing-function: linear;
           }
-          13.04% {
+          26% {
             left: 0;
-            top: calc(50% - 6px);
+            top: 52%;
             opacity: 1;
-            animation-timing-function: cubic-bezier(0.42, 0, 0.58, 1);
+            animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
           }
-          39.13% {
+          84% {
             left: 100%;
-            top: calc(50% - 6px);
+            top: 52%;
             opacity: 1;
-          }
-          78.26% {
-            left: 100%;
-            top: calc(50% - 6px);
-            opacity: 1;
-            animation-timing-function: ease-in-out;
-          }
-          86.96% {
-            left: calc(100% + 0.2em);
-            top: calc(50% + 0.3em);
-            opacity: 0;
+            animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
           }
           100% {
-            left: calc(100% + 0.2em);
-            top: calc(50% + 0.3em);
+            left: calc(100% + 2px);
+            top: 62%;
+            opacity: 1;
+          }
+        }
+
+        @keyframes codreal-hero-air-wind {
+          from {
+            stroke-dashoffset: 0;
+          }
+          to {
+            stroke-dashoffset: -50;
+          }
+        }
+
+        @keyframes codreal-hero-selection-edge {
+          0% {
+            left: 0;
             opacity: 0;
+          }
+          26% {
+            left: 0;
+            opacity: 1;
+            animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+          }
+          84% {
+            left: 100%;
+            opacity: 1;
+          }
+          100% {
+            left: 100%;
+            opacity: 1;
           }
         }
 
         .codreal-hero-selection-target {
-          --codreal-hero-selection-duration: 4.6s;
+          --codreal-hero-selection-duration: 4.2s;
         }
 
         .codreal-hero-selection {
           transform: scaleX(0);
           transform-origin: left center;
           animation: codreal-hero-selection-grow
-            var(--codreal-hero-selection-duration) linear infinite;
+            var(--codreal-hero-selection-duration) linear 1 forwards;
+        }
+
+        .codreal-hero-selection-edge {
+          left: 0;
+          opacity: 0;
+          animation: codreal-hero-selection-edge
+            var(--codreal-hero-selection-duration) linear 1 forwards;
+        }
+
+        .codreal-hero-wind-path {
+          fill: none;
+          stroke-linecap: round;
+          stroke-dashoffset: 0;
+          opacity: 1;
+        }
+
+        .codreal-hero-wind-1 {
+          stroke: rgba(113, 113, 122, 0.38);
+          stroke-width: 1;
+          stroke-dasharray: 16 34;
+          animation: codreal-hero-air-wind 1.05s linear infinite;
+        }
+
+        .codreal-hero-wind-2 {
+          stroke: rgba(161, 161, 170, 0.46);
+          stroke-width: 1.1;
+          stroke-dasharray: 14 36;
+          animation: codreal-hero-air-wind 1.25s linear infinite;
+        }
+
+        .codreal-hero-wind-3 {
+          stroke: rgba(113, 113, 122, 0.32);
+          stroke-width: 0.9;
+          stroke-dasharray: 18 32;
+          animation: codreal-hero-air-wind 0.95s linear infinite;
+        }
+
+        .codreal-hero-wind-4 {
+          stroke: rgba(161, 161, 170, 0.42);
+          stroke-width: 1;
+          stroke-dasharray: 12 38;
+          animation: codreal-hero-air-wind 1.15s linear infinite;
         }
 
         .codreal-hero-selection-pointer {
-          left: calc(100% + 0.2em);
-          top: calc(50% + 0.3em);
+          left: calc(100% + 2px);
+          top: 62%;
           opacity: 0;
-          width: 28px;
-          height: 28px;
           animation: codreal-hero-selection-pointer
-            var(--codreal-hero-selection-duration) linear infinite;
+            var(--codreal-hero-selection-duration) linear 1 forwards;
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -141,48 +179,103 @@ export default function Hero() {
             animation: none;
           }
 
+          .codreal-hero-selection-edge {
+            left: 100%;
+            opacity: 1;
+            animation: none;
+          }
+
+          .codreal-hero-wind-path {
+            opacity: 0;
+            animation: none;
+          }
+
           .codreal-hero-selection-pointer {
-            display: none;
+            left: calc(100% + 2px);
+            top: 62%;
+            opacity: 1;
             animation: none;
           }
         }
       `}</style>
       <div
-        className={`${spaceGrotesk.className} mx-auto grid w-full max-w-[976px] grid-cols-1 items-end gap-10 px-6 pb-20 pt-24 sm:px-8 lg:grid-cols-[2fr_1fr] lg:gap-16 lg:px-0`}
+        className={`${spaceGrotesk.className} relative mx-auto grid w-full max-w-[976px] grid-cols-1 items-end gap-7 px-6 pb-14 pt-12 sm:gap-10 sm:px-8 sm:pb-20 sm:pt-24 lg:grid-cols-[1.5fr_1fr] lg:gap-16 lg:px-0`}
       >
-        <div className="relative isolate">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+          style={{
+            backgroundImage:
+              "repeating-linear-gradient(to right, rgba(0, 0, 0, 0.045) 0 1px, transparent 1px 97px)",
+          }}
+        />
+        <div className="relative z-10 isolate">
           <FeatheredLines />
-          <div className="relative z-10 flex flex-col items-start gap-6">
-            <p className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-[#4a4843]">
+          <div className="relative z-10 flex flex-col items-start gap-3.5 sm:gap-6">
+            <p className="font-mono text-[0.58rem] uppercase tracking-[0.16em] text-[#4a4843] sm:text-[0.7rem] sm:tracking-[0.2em]">
               Software studio &amp; product lab
             </p>
-            <h1 className="text-[clamp(1.75rem,6.2vw,3.75rem)] font-extrabold leading-[0.95] tracking-[-0.055em]">
+            <h1 className="text-[1.45rem] font-extrabold leading-[0.95] tracking-[-0.055em] sm:text-[2.6rem] lg:text-[3.75rem]">
               <span className="block">Your idea deserves</span>
               <span className="block">
                 to be{" "}
-                <span
-                  className={`${instrumentSerif.className} codreal-hero-selection-target relative inline-block font-normal tracking-[-0.02em] text-[#141311]`}
-                >
+                <span className="codreal-hero-selection-target relative inline-block px-1.5 pb-0.5 text-[#141311] sm:px-2 sm:pb-1">
                   <span
                     aria-hidden="true"
-                    className="codreal-hero-selection pointer-events-none absolute inset-0 z-0"
-                    style={{ backgroundColor: "rgb(204 84 14 / 28%)" }}
+                    className="codreal-hero-selection pointer-events-none absolute inset-0 z-0 overflow-hidden border-y border-[#cc540e]/45"
+                    style={{ backgroundColor: "rgb(204 84 14 / 24%)" }}
                   >
-                    <span className="absolute inset-y-0 left-0 w-[2px] bg-[#cc540e]" />
-                    <span className="absolute inset-y-0 right-0 w-[2px] bg-[#cc540e]" />
+                    <svg
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 z-0 h-full w-full"
+                      viewBox="0 0 112 60"
+                      preserveAspectRatio="none"
+                    >
+                      <path
+                        pathLength="100"
+                        className="codreal-hero-wind-path codreal-hero-wind-1"
+                        d="M-8 12 C 16 8, 36 16, 60 11 C 82 7, 98 15, 120 10"
+                      />
+                      <path
+                        pathLength="100"
+                        className="codreal-hero-wind-path codreal-hero-wind-2"
+                        d="M-8 24 C 18 28, 42 20, 68 24 C 88 28, 102 21, 120 24"
+                      />
+                      <path
+                        pathLength="100"
+                        className="codreal-hero-wind-path codreal-hero-wind-3"
+                        d="M-8 38 C 16 34, 38 42, 62 37 C 84 33, 100 41, 120 36"
+                      />
+                      <path
+                        pathLength="100"
+                        className="codreal-hero-wind-path codreal-hero-wind-4"
+                        d="M-8 50 C 18 54, 42 46, 68 50 C 88 53, 102 47, 120 50"
+                      />
+                    </svg>
                   </span>
-                  <span className="relative z-10">real.</span>
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 left-0 z-10 w-[2px] -translate-x-1/2 bg-[#cc540e]"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="codreal-hero-selection-edge pointer-events-none absolute inset-y-0 z-10 w-[2px] -translate-x-1/2 bg-[#cc540e]"
+                  />
+                  <span className="relative z-10">real</span>
                   <svg
                     aria-hidden="true"
-                    className="codreal-hero-selection-pointer pointer-events-none absolute z-20"
-                    viewBox="0 0 28 28"
+                    className="codreal-hero-selection-pointer pointer-events-none absolute z-20 size-[18px] sm:size-[26px]"
+                    viewBox="0 0 24 24"
+                    style={{
+                      filter: "drop-shadow(0 2px 4px rgba(0, 0, 0, 0.22))",
+                    }}
                   >
                     <path
-                      d="M1 1V26L8 19L13 27L17 25L12 17H26L1 1Z"
-                      fill="#cc540e"
-                      stroke="#141311"
+                      d="M4.1 5.6Q3.4 3.4 5.6 4.1L19.6 9.6Q21.2 10.2 19.5 10.8L13.4 12.6Q12.6 12.6 12.6 13.4L10.8 19.5Q10.2 21.2 9.6 19.6Z"
+                      fill="#71717a"
+                      stroke="#ffffff"
                       strokeLinejoin="round"
-                      strokeWidth="2"
+                      strokeWidth="1.5"
                     />
                   </svg>
                 </span>
@@ -190,26 +283,30 @@ export default function Hero() {
             </h1>
           </div>
         </div>
-        <div className="flex flex-col items-start gap-8">
+        <div className="relative z-10 flex flex-col items-start gap-6 sm:gap-8">
           <div className="relative isolate w-full max-w-[650px]">
             <FeatheredLines />
-            <p className="relative z-10 text-base leading-relaxed text-[#4a4843] sm:text-lg">
+            <p className="relative z-10 text-[13px] leading-relaxed text-[#4a4843] sm:text-lg">
               Codreal turns ideas into websites and apps that people love to
               use. You bring the vision, we design it, build it and launch it.
             </p>
           </div>
-          <div className="flex flex-col items-start gap-4">
-            <Link
-              href="#work"
-              className="relative z-10 rounded-[6px] bg-[#cc540e] px-7 py-3.5 text-sm font-bold text-white transition-colors hover:bg-[#a8440a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#cc540e]"
-            >
-              See our work
-            </Link>
+          <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center">
             <Link
               href="#contact"
-              className="relative z-10 rounded-[6px] bg-[#000000] px-7 py-3.5 text-sm font-bold text-white transition-colors hover:bg-[#2b2b2b] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#cc540e]"
+              className="relative z-10 inline-flex flex-1 items-center justify-center whitespace-nowrap rounded-[10px] px-5 py-3 text-sm font-semibold tracking-[-0.01em] text-white transition-[filter,transform] duration-150 hover:brightness-105 active:translate-y-px active:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d4550b]"
+              style={{
+                background:
+                  "linear-gradient(180deg, #f07e11 0%, #d4550b 55%, #b03a05 100%)",
+              }}
             >
-              Book a meeting
+              book a meeting
+            </Link>
+            <Link
+              href="#work"
+              className="relative z-10 inline-flex flex-1 items-center justify-center whitespace-nowrap rounded-[10px] bg-[#27272a] px-5 py-3 text-sm font-semibold tracking-[-0.01em] text-white transition-colors duration-150 hover:bg-[#1c1c1f] active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#cc540e]"
+            >
+              see our works
             </Link>
           </div>
         </div>

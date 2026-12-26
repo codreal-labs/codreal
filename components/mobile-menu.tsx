@@ -48,7 +48,7 @@ export default function MobileMenu() {
               <NavLink
                 href={href}
                 onNavigate={() => setIsOpen(false)}
-                className="px-3 py-2 text-xs font-medium uppercase tracking-[0.16em] text-foreground"
+                className="px-3 py-2 text-xs font-normal lowercase text-foreground"
               >
                 {label}
               </NavLink>

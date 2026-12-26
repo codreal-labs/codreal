@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-background: #dbdbdb;
+  --color-background: #ffffff;
   --color-foreground: #111111;
   --color-muted: #777777;
   --font-sans: var(--font-inter);
