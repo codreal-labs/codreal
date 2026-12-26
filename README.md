@@ -1,7 +1,7 @@
 # Codreal
 
-The Codreal site starts with a responsive, monochrome navigation and an empty
-home page, built with Next.js App Router, TypeScript, and Tailwind CSS.
+The Codreal site features responsive navigation and a centered landing-page
+hero, built with Next.js App Router, TypeScript, and Tailwind CSS.
 
 ## Development
 
