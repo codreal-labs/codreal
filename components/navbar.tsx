@@ -5,7 +5,7 @@ import NavLink from "./nav-link";
 
 export default function Navbar() {
   return (
-    <header className="w-full">
+    <header className="relative z-50 w-full">
       <div className="relative mx-auto flex w-full max-w-[976px] items-center justify-between px-6 py-6 sm:px-8 lg:px-0">
         <NavLink href="/" className="p-0" showBrackets={false}>
           <Image
@@ -22,7 +22,7 @@ export default function Navbar() {
               <li key={href}>
                 <NavLink
                   href={href}
-                  className="px-3 py-2 text-xs font-normal lowercase text-foreground"
+                  className="px-3 py-2 text-xs font-normal lowercase text-muted transition-colors hover:text-[#4a4843]"
                 >
                   {label}
                 </NavLink>

@@ -10,4 +10,7 @@ export const navigationItems = [
   { label: "About", href: "/about" },
 ] as const satisfies readonly NavigationItem[];
 
-export type NavigationHref = (typeof navigationItems)[number]["href"] | "/";
+export type NavigationHref =
+  | (typeof navigationItems)[number]["href"]
+  | "/"
+  | "/#contact";

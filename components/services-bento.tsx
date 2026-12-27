@@ -1,19 +1,13 @@
 import Image from "next/image";
-import { Space_Grotesk } from "next/font/google";
 import AiAppsCard from "./ai-apps-card";
 import ConversionCard from "./conversion-card";
 import SaasCityCard from "./saas-city-card";
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: "variable",
-});
 
 const workflowTools = [
   {
     name: "Next.js",
     icon: (
-      <span className="font-mono text-[10px] font-bold tracking-[-0.04em] text-[#141311]">
+      <span className="font-sans text-[10px] font-bold tracking-[-0.04em] text-[#141311]">
         N.js
       </span>
     ),
@@ -132,7 +126,7 @@ const workflowTools = [
 
 export default function ServicesBento() {
   return (
-    <div className={`${spaceGrotesk.className} w-full`}>
+    <div className="w-full">
       <style>{`
         @keyframes srv-marquee {
           from {

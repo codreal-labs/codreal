@@ -2,12 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
-import { Space_Grotesk } from "next/font/google";
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  weight: "variable",
-});
+import Link from "next/link";
 
 const CATEGORIES = [
   "Featured",
@@ -28,48 +23,81 @@ type Project = {
   featured: boolean;
   skills: string[];
   variant: "dashboard" | "agent" | "storefront" | "pipeline";
+  previewImage?: string;
+  previewAspectRatio?: string;
+  repositoryUrl: string;
+  liveUrl?: string;
 };
 
 const PROJECTS: Project[] = [
   {
-    id: "codreal-cloud",
-    title: "Codreal Cloud",
+    id: "talefoot",
+    title: "Talefoot",
     description:
-      "Multi-tenant analytics platform built from schema to launch with realtime billing, dashboards, and team roles.",
-    categories: ["SaaS", "Web", "UI/UX"],
+      "Location-based community storytelling with interactive walking trails, audio checkpoints, subtitles, and trail creation.",
+    categories: ["Web", "AI", "UI/UX"],
     featured: true,
-    skills: ["Next.js", "TypeScript", "Postgres", "Stripe", "SaaS"],
-    variant: "dashboard",
-  },
-  {
-    id: "pulse-ops",
-    title: "Pulse Ops",
-    description:
-      "Autonomous support triage and RAG assistant wired directly into docs, ticketing pipelines, and Slack.",
-    categories: ["AI", "Automation"],
-    featured: true,
-    skills: ["AI Agents", "RAG", "OpenAI", "Webhooks", "Node.js"],
-    variant: "agent",
-  },
-  {
-    id: "kite-storefront",
-    title: "Kite Storefront",
-    description:
-      "Clear, conversion focused marketing site and checkout flow designed to turn visits into booked demos.",
-    categories: ["Web", "UI/UX"],
-    featured: true,
-    skills: ["Next.js", "Tailwind", "UI/UX", "Motion", "Web"],
+    skills: ["Next.js", "Convex", "Maps", "Audio", "TypeScript"],
     variant: "storefront",
+    previewImage: "/talefoot.png",
+    previewAspectRatio: "1351 / 651",
+    repositoryUrl: "https://github.com/waqas60/talefoot",
+    liveUrl: "https://talefoot.vercel.app",
   },
   {
-    id: "relay-sync",
-    title: "Relay Sync",
+    id: "marksmith",
+    title: "Marksmith",
     description:
-      "Reliable event pipeline connecting CRMs, email triggers, and calendars with zero manual steps in between.",
-    categories: ["Automation", "SaaS"],
+      "AI-assisted handwritten work review that checks solutions step by step and explains where an answer goes wrong.",
+    categories: ["AI", "Web", "UI/UX"],
     featured: true,
-    skills: ["Automation", "APIs", "Queues", "TypeScript", "Cron"],
+    skills: ["React", "TypeScript", "Gemini", "Math", "AI"],
+    variant: "agent",
+    previewImage: "/marksmith.png",
+    previewAspectRatio: "1351 / 648",
+    repositoryUrl: "https://github.com/waqas60/marksmith",
+    liveUrl: "https://marksmith-phi.vercel.app",
+  },
+  {
+    id: "intentframe",
+    title: "IntentFrame",
+    description:
+      "Website audit tool that captures desktop and mobile views, finds usability issues, and suggests focused improvements.",
+    categories: ["AI", "Web", "UI/UX"],
+    featured: true,
+    skills: ["Next.js", "React", "Convex", "Firecrawl", "Gemini"],
+    variant: "dashboard",
+    previewImage: "/intentframe.png",
+    previewAspectRatio: "1351 / 652",
+    repositoryUrl: "https://github.com/waqas60/intentframe",
+    liveUrl: "https://intentframe.vercel.app",
+  },
+  {
+    id: "flowpin",
+    title: "FlowPin",
+    description:
+      "Human-approved feature-flag cleanup that maps dependencies, validates proposed edits, and opens reviewable pull requests.",
+    categories: ["Automation", "SaaS", "AI"],
+    featured: true,
+    skills: ["TypeScript", "GitHub", "Flagsmith", "Groq", "PostgreSQL"],
     variant: "pipeline",
+    previewImage: "/flowpind.png",
+    previewAspectRatio: "1352 / 648",
+    repositoryUrl: "https://github.com/waqas60/flowpin",
+    liveUrl: "https://flowpin-opal.vercel.app",
+  },
+  {
+    id: "hear-ur-bias",
+    title: "Hear Ur Bias",
+    description:
+      "Writing and speech feedback for spotting biased language, toxicity, sentiment, and opportunities to communicate more clearly.",
+    categories: ["AI", "Web"],
+    featured: true,
+    skills: ["React", "Vite", "FastAPI", "NLP", "Firebase"],
+    variant: "agent",
+    previewImage: "/hear-ur-bias.png",
+    previewAspectRatio: "1319 / 845",
+    repositoryUrl: "https://github.com/waqas60/hear-ur-bias",
   },
 ];
 
@@ -171,6 +199,7 @@ function MiniPreview({ variant }: { variant: Project["variant"] }) {
 export default function FeaturedWorks() {
   const [activeCategory, setActiveCategory] = useState<Category>("Featured");
   const [query, setQuery] = useState("");
+  const [showAll, setShowAll] = useState(false);
 
   const filteredProjects = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -191,18 +220,32 @@ export default function FeaturedWorks() {
       );
     });
   }, [activeCategory, query]);
+  const visibleProjects =
+    activeCategory === "Featured" && !query.trim()
+      ? showAll
+        ? filteredProjects
+        : filteredProjects.slice(0, 4)
+      : filteredProjects;
+  const hiddenProjectCount =
+    activeCategory === "Featured" && !query.trim()
+      ? Math.max(filteredProjects.length - visibleProjects.length, 0)
+      : 0;
+  const moreLabel =
+    hiddenProjectCount >= 15
+      ? "And 15+ more"
+      : `And ${hiddenProjectCount} more`;
 
   return (
     <section
       id="work"
       aria-label="Featured works"
-      className={`${spaceGrotesk.className} overflow-x-clip bg-background text-[#141311]`}
+      className="overflow-x-clip bg-background text-[#141311]"
     >
       <div className="mx-auto w-full max-w-[976px] px-6 pb-20 pt-10 sm:px-8 sm:pb-24 sm:pt-14 lg:px-0">
         {/* Header row */}
         <div className="flex flex-col gap-6">
           <div>
-            <h2 className="text-[1.95rem] font-extrabold leading-[0.98] tracking-[-0.045em] text-[#141311] sm:text-[2.6rem]">
+            <h2 className="text-[1.95rem] font-medium leading-[0.98] tracking-[-0.04em] text-[#141311] sm:text-[2.6rem]">
               featured works
             </h2>
           </div>
@@ -263,42 +306,62 @@ export default function FeaturedWorks() {
 
         {/* 2-column horizontal project cards */}
         {filteredProjects.length > 0 ? (
-          <div className="mt-7 grid grid-cols-1 gap-4 md:grid-cols-2">
-            {filteredProjects.map((project) => (
+          <>
+          <div className="mt-7 grid grid-cols-1 gap-4 lg:grid-cols-2">
+            {visibleProjects.map((project) => (
               <article
                 key={project.id}
                 className="flex flex-col gap-4 rounded-[20px] border border-black/[0.08] bg-white p-3.5 shadow-[0_2px_6px_rgba(0,0,0,0.03),0_12px_28px_rgba(0,0,0,0.055)] sm:flex-row sm:items-stretch"
               >
                 {/* Brand-orange framed mini product preview */}
                 <div
-                  className="relative flex aspect-[16/10] w-full shrink-0 items-center justify-center overflow-hidden rounded-[13px] p-3 sm:aspect-square sm:w-[44%]"
+                  className="relative flex aspect-[16/10] w-full shrink-0 self-start items-center justify-center overflow-hidden rounded-[13px] border border-white/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] sm:w-[44%]"
                   style={{
                     background:
-                      "linear-gradient(180deg, #ffa033 0%, #f07e11 38%, #d4550b 72%, #b03a05 100%)",
+                      "linear-gradient(145deg, #ff9800 0%, #f45c05 54%, #a90808 100%)",
                   }}
                 >
-                  <div className="flex h-full max-h-[138px] w-full flex-col rounded-[9px] border border-white/15 bg-[#1c1410]/85 p-2 shadow-[0_12px_26px_rgba(0,0,0,0.28)]">
-                    <div className="flex items-center justify-between gap-1.5">
-                      <div className="flex min-w-0 items-center gap-1.5">
-                        <span className="flex size-4 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white p-[2px]">
-                          <Image
-                            src="/logo.svg"
-                            alt=""
-                            width={48}
-                            height={10}
-                            className="h-[7px] w-auto max-w-none"
-                          />
-                        </span>
-                        <span className="truncate text-[8.5px] font-medium text-white/90">
-                          {project.title}
+                  {project.previewImage ? (
+                    <div
+                      className="absolute left-[5%] top-1/2 w-[90%] -translate-y-1/2 overflow-hidden rounded-[9px] border border-white/20 bg-[#201713] shadow-[0_8px_20px_rgba(25,10,5,0.28)]"
+                      style={{
+                        aspectRatio: project.previewAspectRatio ?? "16 / 10",
+                      }}
+                    >
+                      <div className="absolute inset-1 overflow-hidden rounded-[5px]">
+                        <Image
+                          src={project.previewImage}
+                          alt={`${project.title} product preview`}
+                          fill
+                          sizes="(max-width: 639px) calc(100vw - 112px), 18vw"
+                          className="object-contain"
+                        />
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="flex h-full max-h-[138px] w-full flex-col rounded-[9px] border border-white/15 bg-[#1c1410]/85 p-2 shadow-[0_12px_26px_rgba(0,0,0,0.28)]">
+                      <div className="flex items-center justify-between gap-1.5">
+                        <div className="flex min-w-0 items-center gap-1.5">
+                          <span className="flex size-4 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white p-[2px]">
+                            <Image
+                              src="/logo.svg"
+                              alt=""
+                              width={48}
+                              height={10}
+                              className="h-[7px] w-auto max-w-none"
+                            />
+                          </span>
+                          <span className="truncate text-[8.5px] font-medium text-white/90">
+                            {project.title}
+                          </span>
+                        </div>
+                        <span className="shrink-0 rounded-full border border-white/20 px-1.5 py-[1px] text-[6.5px] text-white/70">
+                          work
                         </span>
                       </div>
-                      <span className="shrink-0 rounded-full border border-white/20 px-1.5 py-[1px] text-[6.5px] text-white/70">
-                        live
-                      </span>
+                      <MiniPreview variant={project.variant} />
                     </div>
-                    <MiniPreview variant={project.variant} />
-                  </div>
+                  )}
                 </div>
 
                 {/* Details column */}
@@ -323,9 +386,12 @@ export default function FeaturedWorks() {
                   </div>
 
                   <div className="mt-3 flex items-center">
-                    <span
-                      aria-label={`${project.title} web build`}
-                      className="inline-flex size-6 items-center justify-center rounded-full text-[#3f3f46]"
+                    <Link
+                      href={project.repositoryUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${project.title} GitHub repository`}
+                      className="inline-flex size-6 items-center justify-center rounded-full text-[#3f3f46] transition-colors hover:text-[#cc540e]"
                     >
                       <svg
                         aria-hidden="true"
@@ -337,17 +403,39 @@ export default function FeaturedWorks() {
                         strokeLinecap="round"
                         strokeLinejoin="round"
                       >
-                        <circle cx="12" cy="12" r="9" />
-                        <path d="M3 12h18" />
-                        <path d="M12 3a14 14 0 0 1 0 18" />
-                        <path d="M12 3a14 14 0 0 0 0 18" />
+                        <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 19 4.77 5.07 5.07 0 0 0 18.91 1S17.73.65 15 2.48a13.38 13.38 0 0 0-7 0C5.27.65 4.09 1 4.09 1A5.07 5.07 0 0 0 4 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 8 18.13V22" />
                       </svg>
-                    </span>
+                    </Link>
+                    {project.liveUrl && (
+                      <Link
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="ml-1 text-[11px] font-medium text-[#5e5c57] transition-colors hover:text-[#cc540e]"
+                      >
+                        Live project
+                      </Link>
+                    )}
                   </div>
                 </div>
               </article>
             ))}
           </div>
+          {activeCategory === "Featured" &&
+            !query.trim() &&
+            filteredProjects.length > 4 &&
+            !showAll && (
+              <div className="mt-5 flex justify-center">
+                <button
+                  type="button"
+                  onClick={() => setShowAll(true)}
+                  className="rounded-full border border-black/[0.08] bg-white px-5 py-2.5 text-[12px] font-medium text-[#141311] shadow-[0_4px_14px_rgba(0,0,0,0.06)] transition-colors hover:border-[#cc540e]/30 hover:text-[#cc540e]"
+                >
+                  {moreLabel}
+                </button>
+              </div>
+            )}
+          </>
         ) : (
           <div className="mt-7 rounded-[20px] border border-black/[0.08] bg-white px-6 py-12 text-center shadow-[0_2px_6px_rgba(0,0,0,0.03)]">
             <p className="text-[13.5px] text-[#5e5c57]">
