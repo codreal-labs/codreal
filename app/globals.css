@@ -22,3 +22,79 @@ body {
   color: var(--color-foreground);
   font-family: var(--font-inter), sans-serif;
 }
+
+/* Shared scroll-driven selection styling */
+.codreal-scroll-selection-fill {
+  transform: scaleX(var(--sel-progress, 0));
+  transform-origin: left center;
+  opacity: calc(var(--sel-progress, 0) * 1.4);
+  background-color: rgb(204 84 14 / 24%);
+}
+
+.codreal-scroll-selection-left {
+  left: 0;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.codreal-scroll-selection-right {
+  left: calc(var(--sel-progress, 0) * 100%);
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+[data-cursor-select][data-selected="true"] .codreal-scroll-selection-left,
+[data-cursor-select][data-selected="true"] .codreal-scroll-selection-right {
+  opacity: 1;
+}
+
+/* Once user begins scrolling, Hero's inline intro animation hands off to ScrollCursor */
+html.codreal-cursor-scrolled .codreal-hero-selection {
+  animation: none !important;
+  transform: scaleX(var(--sel-progress, 1)) !important;
+  opacity: clamp(0, calc(var(--sel-progress, 1) * 1.4), 1) !important;
+  transform-origin: left center;
+}
+
+html.codreal-cursor-scrolled .codreal-hero-selection-edge {
+  animation: none !important;
+  left: calc(var(--sel-progress, 1) * 100%) !important;
+  opacity: 0 !important;
+  transition: opacity 150ms ease;
+}
+
+html.codreal-cursor-scrolled .codreal-hero-selection-left {
+  opacity: 0 !important;
+  transition: opacity 150ms ease;
+}
+
+html.codreal-cursor-scrolled
+  [data-cursor-select="hero"][data-selected="true"]
+  .codreal-hero-selection-edge,
+html.codreal-cursor-scrolled
+  [data-cursor-select="hero"][data-selected="true"]
+  .codreal-hero-selection-left {
+  opacity: 1 !important;
+}
+
+html.codreal-cursor-scrolled .codreal-hero-selection-pointer {
+  animation: none !important;
+  opacity: 0 !important;
+  transition: opacity 140ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .codreal-scroll-selection-fill {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+
+  .codreal-scroll-selection-left,
+  .codreal-scroll-selection-right {
+    opacity: 1;
+  }
+
+  .codreal-scroll-selection-right {
+    left: 100%;
+  }
+}

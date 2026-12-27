@@ -6,6 +6,12 @@ function clamp01(v: number): number {
   return Math.max(0, Math.min(1, v));
 }
 
+function clamp(v: number, min: number, max: number): number {
+  return Math.max(min, Math.min(max, v));
+}
+
+type SectionKey = "hero" | "services" | "work";
+
 export default function ScrollCursor() {
   const cursorRef = useRef<SVGSVGElement | null>(null);
 
@@ -17,131 +23,176 @@ export default function ScrollCursor() {
       "(prefers-reduced-motion: reduce)",
     ).matches;
 
-    const setServicesProgress = (p: number) => {
-      const target = document.querySelector<HTMLElement>(
-        '[data-cursor-select="services"]',
+    const applyProgress = (key: SectionKey, p: number) => {
+      const el = document.querySelector<HTMLElement>(
+        `[data-cursor-select="${key}"]`,
       );
-      if (!target) return;
-      target.style.setProperty("--srv-sel-progress", p.toFixed(4));
-      target.dataset.selected = p > 0.02 ? "true" : "false";
+      if (!el) return;
+      el.style.setProperty("--sel-progress", p.toFixed(4));
+      el.dataset.selected = p > 0.03 ? "true" : "false";
     };
 
     if (reduced) {
-      setServicesProgress(1);
+      applyProgress("hero", 1);
+      applyProgress("services", 1);
+      applyProgress("work", 1);
       cursorEl.style.opacity = "0";
       return;
     }
 
     let rafId = 0;
-    let currentX = -100;
-    let currentY = -100;
-    let currentOpacity = 0;
+    let hasScrolled = window.scrollY > 12;
     let initialized = false;
+
+    const smoothed: Record<SectionKey, number> = {
+      hero: 1,
+      services: 0,
+      work: 0,
+    };
+
+    let currentX = 0;
+    let currentY = 0;
+    let currentOpacity = 0;
 
     const tick = () => {
       const heroEl = document.querySelector<HTMLElement>(
-        '[data-cursor-anchor="hero"]',
+        '[data-cursor-select="hero"]',
       );
       const servicesEl = document.querySelector<HTMLElement>(
         '[data-cursor-select="services"]',
       );
-
-      const scrollY = window.scrollY;
-      const scrolled = scrollY > 10;
-      document.documentElement.classList.toggle(
-        "codreal-cursor-scrolled",
-        scrolled,
+      const workEl = document.querySelector<HTMLElement>(
+        '[data-cursor-select="work"]',
       );
 
-      if (!scrolled || !heroEl || !servicesEl) {
+      const scrollY = window.scrollY;
+      if (scrollY > 12 && !hasScrolled) {
+        hasScrolled = true;
+        document.documentElement.classList.add("codreal-cursor-scrolled");
+      }
+
+      if (!hasScrolled || !heroEl) {
         if (heroEl) {
           const hr = heroEl.getBoundingClientRect();
           currentX = hr.right + 2;
           currentY = hr.top + hr.height * 0.62;
           initialized = true;
         }
-        currentOpacity = 0;
         cursorEl.style.opacity = "0";
-        cursorEl.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
-        setServicesProgress(0);
         rafId = requestAnimationFrame(tick);
         return;
       }
 
-      const heroRect = heroEl.getBoundingClientRect();
-      const srvRect = servicesEl.getBoundingClientRect();
       const vh = window.innerHeight;
+      // Height limit: keep the traveling cursor parked cleanly inside this vertical viewport band
+      const minY = Math.round(vh * 0.18);
+      const maxY = Math.round(vh * 0.78);
+      const enterY = vh * 0.76;
+      const lockY = vh * 0.44;
+      const span = Math.max(120, enterY - lockY);
 
-      // Phase 1: Travel from Hero "real" corner down to left edge of Services target phrase
-      const travelEnd = vh * 0.78;
-      const selectEnd = vh * 0.42;
+      const heroRect = heroEl.getBoundingClientRect();
+      const srvRect = servicesEl?.getBoundingClientRect() ?? null;
+      const workRect = workEl?.getBoundingClientRect() ?? null;
 
-      // Progress of traveling from hero -> services start edge
-      const heroStartY = heroRect.top + heroRect.height * 0.62;
-      const heroStartX = heroRect.right + 2;
+      // 1. Hero "real": selected at top, smoothly unselects quickly as user scrolls down (12px..160px)
+      const heroTarget = clamp01(1 - (scrollY - 12) / 148);
 
-      // Progress of selecting across the Services phrase
-      const selProgress = clamp01(
-        (travelEnd - srvRect.top) / Math.max(120, travelEnd - selectEnd),
-      );
-      setServicesProgress(selProgress);
+      // 2. Services phrase: smoothly selects in its viewport band, unselects as Featured Works enters
+      let srvTarget = 0;
+      if (srvRect) {
+        const srvIn = clamp01((enterY - srvRect.top) / span);
+        const workEntering = workRect
+          ? clamp01((enterY - workRect.top) / span)
+          : 0;
+        const srvOut = workEntering > 0 ? 1 - workEntering : 1;
+        srvTarget = srvIn * srvOut;
+      }
 
-      let targetX: number;
-      let targetY: number;
+      // 3. Featured Works phrase: smoothly selects when it enters its viewport band
+      let workTarget = 0;
+      if (workRect) {
+        workTarget = clamp01((enterY - workRect.top) / span);
+      }
+
+      // Smoothly damp every selection progress so highlight/unhighlight feels fluid
+      const easeP = 0.14;
+      const targets: Record<SectionKey, number> = {
+        hero: heroTarget,
+        services: srvTarget,
+        work: workTarget,
+      };
+
+      (Object.keys(targets) as SectionKey[]).forEach((key) => {
+        const diff = targets[key] - smoothed[key];
+        smoothed[key] =
+          Math.abs(diff) < 0.002 ? targets[key] : smoothed[key] + diff * easeP;
+        applyProgress(key, smoothed[key]);
+      });
+
+      // Determine active target for the single calm cursor
+      let activeRect: DOMRect = heroRect;
+      let activeP = smoothed.hero;
       let targetOpacity = 1;
 
-      if (srvRect.top > travelEnd) {
-        // Traveling down from hero toward the Services phrase
-        const totalDist = Math.max(
-          1,
-          srvRect.top + scrollY - (heroRect.top + scrollY) - travelEnd,
-        );
-        const travelT = clamp01(
-          1 - (srvRect.top - travelEnd) / Math.max(180, totalDist),
-        );
-        // Smooth ease-in-out curve
-        const easedT =
-          travelT < 0.5
-            ? 2 * travelT * travelT
-            : 1 - Math.pow(-2 * travelT + 2, 2) / 2;
-
-        targetX = heroStartX + (srvRect.left - heroStartX) * easedT;
-        targetY =
-          heroStartY + (srvRect.top + srvRect.height * 0.52 - heroStartY) * easedT;
-      } else if (selProgress < 1) {
-        // Sweeping left-to-right across the Services description phrase
-        targetX = srvRect.left + srvRect.width * selProgress;
-        targetY = srvRect.top + srvRect.height * 0.52;
-      } else {
-        // Parked neatly beside the selected Services phrase
-        targetX = srvRect.right + 2;
-        targetY = srvRect.top + srvRect.height * 0.62;
+      if (workRect && workTarget > 0.01) {
+        activeRect = workRect;
+        activeP = smoothed.work;
+        if (workRect.bottom < minY) {
+          targetOpacity = clamp01((workRect.bottom - 20) / Math.max(40, minY - 20));
+        }
+      } else if (srvRect && (srvTarget > 0.01 || heroTarget <= 0.05)) {
+        activeRect = srvRect;
+        activeP = smoothed.services;
+        // If still waiting for Services to reach enterY, stay calm near hero height limit
+        if (srvRect.top > enterY && heroTarget <= 0.05) {
+          targetOpacity = 0.9;
+        }
       }
 
-      // Gently fade cursor out once the Services phrase scrolls off the top edge
-      if (srvRect.bottom < 36) {
-        targetOpacity = clamp01((srvRect.bottom + 40) / 76);
-      }
+      // Compute parked cursor coordinates clamped strictly within the viewport height limit
+      // Subtract (4, 5) so the dart tip (M4.1 5.6 in 24x24 viewBox) sits pixel-locked on the orange edge bar
+      const rawX =
+        activeP > 0.02 && activeP < 0.98
+          ? activeRect.left + activeRect.width * activeP - 4
+          : activeP >= 0.98
+            ? activeRect.right - 1
+            : activeRect.left - 4;
 
-      // Keep cursor horizontally clamped within viewport
-      targetX = Math.max(8, Math.min(window.innerWidth - 28, targetX));
+      const rawY =
+        activeP >= 0.98
+          ? activeRect.top + activeRect.height * 0.62 - 5
+          : activeRect.top + activeRect.height * 0.56 - 5;
+
+      const targetX = clamp(rawX, 12, window.innerWidth - 28);
+      const targetY = clamp(rawY, minY, maxY);
 
       if (!initialized) {
         currentX = targetX;
         currentY = targetY;
+        currentOpacity = targetOpacity;
         initialized = true;
       } else {
-        currentX += (targetX - currentX) * 0.18;
-        currentY += (targetY - currentY) * 0.18;
-      }
+        const dx = targetX - currentX;
+        const dy = targetY - currentY;
+        // Deadzone stops subpixel creep so cursor stays completely still when parked
+        currentX = Math.abs(dx) < 0.35 ? targetX : currentX + dx * 0.14;
+        currentY = Math.abs(dy) < 0.35 ? targetY : currentY + dy * 0.14;
 
-      currentOpacity += (targetOpacity - currentOpacity) * 0.22;
+        const dop = targetOpacity - currentOpacity;
+        currentOpacity =
+          Math.abs(dop) < 0.005 ? targetOpacity : currentOpacity + dop * 0.18;
+      }
 
       cursorEl.style.transform = `translate3d(${currentX.toFixed(1)}px, ${currentY.toFixed(1)}px, 0)`;
       cursorEl.style.opacity = currentOpacity.toFixed(3);
 
       rafId = requestAnimationFrame(tick);
     };
+
+    if (hasScrolled) {
+      document.documentElement.classList.add("codreal-cursor-scrolled");
+    }
 
     rafId = requestAnimationFrame(tick);
 

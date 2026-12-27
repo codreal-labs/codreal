@@ -28,25 +28,24 @@ export default function Home() {
               from idea to launch, we craft{" "}
               <span
                 data-cursor-select="services"
-                className="relative inline-block px-1.5 pb-0.5 font-semibold text-[#141311]"
+                data-selected="false"
+                className="relative inline-block px-1 pb-0.5 font-semibold text-[#141311]"
               >
                 <span
                   aria-hidden="true"
-                  className="codreal-srv-selection pointer-events-none absolute inset-0 z-0 overflow-hidden border-y border-[#cc540e]/45"
-                  style={{ backgroundColor: "rgb(204 84 14 / 24%)" }}
+                  className="codreal-scroll-selection-fill pointer-events-none absolute inset-0 z-0 overflow-hidden border-y border-[#cc540e]/45"
                 />
                 <span
                   aria-hidden="true"
-                  className="codreal-srv-selection-edge pointer-events-none absolute inset-y-0 left-0 z-10 w-[2px] -translate-x-1/2 bg-[#cc540e]"
-                  style={{ left: 0 }}
+                  className="codreal-scroll-selection-left pointer-events-none absolute inset-y-0 z-10 w-[2px] -translate-x-1/2 bg-[#cc540e]"
                 />
                 <span
                   aria-hidden="true"
-                  className="codreal-srv-selection-edge pointer-events-none absolute inset-y-0 z-10 w-[2px] -translate-x-1/2 bg-[#cc540e]"
+                  className="codreal-scroll-selection-right pointer-events-none absolute inset-y-0 z-10 w-[2px] -translate-x-1/2 bg-[#cc540e]"
                 />
                 <span className="relative z-10">software built to grow</span>
               </span>
-              .
+              <span className="-ml-0.5">.</span>
             </p>
           </div>
           <ServicesBento />
