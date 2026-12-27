@@ -10,7 +10,7 @@ function clamp(v: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, v));
 }
 
-type SectionKey = "hero" | "services" | "work";
+type SectionKey = "hero" | "services";
 
 export default function ScrollCursor() {
   const cursorRef = useRef<SVGSVGElement | null>(null);
@@ -28,14 +28,50 @@ export default function ScrollCursor() {
         `[data-cursor-select="${key}"]`,
       );
       if (!el) return;
-      el.style.setProperty("--sel-progress", p.toFixed(4));
-      el.dataset.selected = p > 0.03 ? "true" : "false";
+      const clamped = clamp01(p);
+      el.style.setProperty("--sel-progress", clamped.toFixed(4));
+      el.dataset.selected = clamped > 0.03 ? "true" : "false";
+
+      // Also apply directly so selection fill and edge bars stay in sync across all browsers/HMR
+      if (key === "hero") {
+        const fill = el.querySelector<HTMLElement>(".codreal-hero-selection");
+        const right = el.querySelector<HTMLElement>(".codreal-hero-selection-edge");
+        const left = el.querySelector<HTMLElement>(".codreal-hero-selection-left");
+        if (document.documentElement.classList.contains("codreal-cursor-scrolled")) {
+          if (fill) {
+            fill.style.transform = `scaleX(${clamped.toFixed(4)})`;
+            fill.style.opacity = Math.min(1, clamped * 1.4).toFixed(3);
+          }
+          if (right) {
+            right.style.left = `${(clamped * 100).toFixed(2)}%`;
+            right.style.opacity = clamped > 0.03 ? "1" : "0";
+          }
+          if (left) {
+            left.style.opacity = clamped > 0.03 ? "1" : "0";
+          }
+        }
+      } else {
+        const fill = el.querySelector<HTMLElement>(".codreal-scroll-selection-fill");
+        const left = el.querySelector<HTMLElement>(".codreal-scroll-selection-left");
+        const right = el.querySelector<HTMLElement>(".codreal-scroll-selection-right");
+        if (fill) {
+          fill.style.transform = `scaleX(${clamped.toFixed(4)})`;
+          fill.style.opacity = Math.min(1, clamped * 1.4).toFixed(3);
+        }
+        if (left) {
+          left.style.left = "0%";
+          left.style.opacity = clamped > 0.03 ? "1" : "0";
+        }
+        if (right) {
+          right.style.left = `${(clamped * 100).toFixed(2)}%`;
+          right.style.opacity = clamped > 0.03 ? "1" : "0";
+        }
+      }
     };
 
     if (reduced) {
       applyProgress("hero", 1);
       applyProgress("services", 1);
-      applyProgress("work", 1);
       cursorEl.style.opacity = "0";
       return;
     }
@@ -47,7 +83,6 @@ export default function ScrollCursor() {
     const smoothed: Record<SectionKey, number> = {
       hero: 1,
       services: 0,
-      work: 0,
     };
 
     let currentX = 0;
@@ -60,9 +95,6 @@ export default function ScrollCursor() {
       );
       const servicesEl = document.querySelector<HTMLElement>(
         '[data-cursor-select="services"]',
-      );
-      const workEl = document.querySelector<HTMLElement>(
-        '[data-cursor-select="work"]',
       );
 
       const scrollY = window.scrollY;
@@ -93,34 +125,18 @@ export default function ScrollCursor() {
 
       const heroRect = heroEl.getBoundingClientRect();
       const srvRect = servicesEl?.getBoundingClientRect() ?? null;
-      const workRect = workEl?.getBoundingClientRect() ?? null;
 
       // 1. Hero "real": selected at top, smoothly unselects quickly as user scrolls down (12px..160px)
       const heroTarget = clamp01(1 - (scrollY - 12) / 148);
 
-      // 2. Services phrase: smoothly selects in its viewport band, unselects as Featured Works enters
-      let srvTarget = 0;
-      if (srvRect) {
-        const srvIn = clamp01((enterY - srvRect.top) / span);
-        const workEntering = workRect
-          ? clamp01((enterY - workRect.top) / span)
-          : 0;
-        const srvOut = workEntering > 0 ? 1 - workEntering : 1;
-        srvTarget = srvIn * srvOut;
-      }
-
-      // 3. Featured Works phrase: smoothly selects when it enters its viewport band
-      let workTarget = 0;
-      if (workRect) {
-        workTarget = clamp01((enterY - workRect.top) / span);
-      }
+      // 2. Services phrase: smoothly selects in its viewport band
+      const srvTarget = srvRect ? clamp01((enterY - srvRect.top) / span) : 0;
 
       // Smoothly damp every selection progress so highlight/unhighlight feels fluid
       const easeP = 0.14;
       const targets: Record<SectionKey, number> = {
         hero: heroTarget,
         services: srvTarget,
-        work: workTarget,
       };
 
       (Object.keys(targets) as SectionKey[]).forEach((key) => {
@@ -135,17 +151,15 @@ export default function ScrollCursor() {
       let activeP = smoothed.hero;
       let targetOpacity = 1;
 
-      if (workRect && workTarget > 0.01) {
-        activeRect = workRect;
-        activeP = smoothed.work;
-        if (workRect.bottom < minY) {
-          targetOpacity = clamp01((workRect.bottom - 20) / Math.max(40, minY - 20));
-        }
-      } else if (srvRect && (srvTarget > 0.01 || heroTarget <= 0.05)) {
+      if (srvRect && (srvTarget > 0.01 || heroTarget <= 0.05)) {
         activeRect = srvRect;
         activeP = smoothed.services;
-        // If still waiting for Services to reach enterY, stay calm near hero height limit
-        if (srvRect.top > enterY && heroTarget <= 0.05) {
+        // Fade cleanly out once Services scrolls off the top of the viewport
+        if (srvRect.bottom < minY) {
+          targetOpacity = clamp01(
+            (srvRect.bottom - 20) / Math.max(40, minY - 20),
+          );
+        } else if (srvRect.top > enterY && heroTarget <= 0.05) {
           targetOpacity = 0.9;
         }
       }

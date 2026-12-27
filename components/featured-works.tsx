@@ -203,31 +203,8 @@ export default function FeaturedWorks() {
         <div className="flex flex-col gap-6">
           <div>
             <h2 className="text-[1.95rem] font-extrabold leading-[0.98] tracking-[-0.045em] text-[#141311] sm:text-[2.6rem]">
-              featured works.
+              featured works
             </h2>
-            <p className="mt-2.5 max-w-[54ch] text-[13.5px] leading-relaxed text-[#4a4843] sm:text-[15px]">
-              see some of our works where we told claude to “
-              <span
-                data-cursor-select="work"
-                data-selected="false"
-                className="relative inline-block px-1 pb-0.5 font-semibold text-[#141311]"
-              >
-                <span
-                  aria-hidden="true"
-                  className="codreal-scroll-selection-fill pointer-events-none absolute inset-0 z-0 overflow-hidden border-y border-[#cc540e]/45"
-                />
-                <span
-                  aria-hidden="true"
-                  className="codreal-scroll-selection-left pointer-events-none absolute inset-y-0 z-10 w-[2px] -translate-x-1/2 bg-[#cc540e]"
-                />
-                <span
-                  aria-hidden="true"
-                  className="codreal-scroll-selection-right pointer-events-none absolute inset-y-0 z-10 w-[2px] -translate-x-1/2 bg-[#cc540e]"
-                />
-                <span className="relative z-10">make no mistakes</span>
-              </span>
-              <span className="-ml-0.5">”.</span>
-            </p>
           </div>
 
           {/* Search + category filter pills (right-aligned on desktop) */}
