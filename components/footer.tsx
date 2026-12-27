@@ -118,19 +118,50 @@ const socials = [
 export default function Footer() {
   return (
     <footer
-      className={`${spaceGrotesk.className} relative overflow-hidden border-t border-black/[0.06] bg-background text-[#141311]`}
+      className={`${spaceGrotesk.className} relative overflow-hidden bg-white text-[#141311]`}
     >
-      {/* Top atmospheric soft haze */}
+      {/* Full-bleed unified grainy landscape canvas spanning behind the entire footer */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0"
-        style={{
-          background:
-            "linear-gradient(180deg, #ffffff 0%, #ffffff 55%, #fcf7f3 100%)",
-        }}
-      />
+      >
+        <Image
+          src="/footer-dunes.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-bottom"
+        />
 
-      <div className="relative z-10 mx-auto w-full max-w-[976px] px-6 pt-16 sm:px-8 sm:pt-20 lg:px-0">
+        {/* Soft white top transition so the footer melts seamlessly out of the page body */}
+        <div
+          className="absolute inset-x-0 top-0 h-[56%]"
+          style={{
+            background:
+              "linear-gradient(180deg, #ffffff 0%, rgba(255,255,255,0.92) 38%, rgba(255,255,255,0.55) 72%, rgba(255,255,255,0) 100%)",
+          }}
+        />
+
+        {/* Unified fine analog grain blanket across the entire footer surface */}
+        <svg
+          className="absolute inset-0 h-full w-full opacity-[0.22] mix-blend-overlay"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <filter id="ftr-grain-unified">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.88"
+              numOctaves="3"
+              stitchTiles="stitch"
+            />
+            <feColorMatrix type="saturate" values="0" />
+          </filter>
+          <rect width="100%" height="100%" filter="url(#ftr-grain-unified)" />
+        </svg>
+      </div>
+
+      {/* Contained foreground content floating over the calm airy top half */}
+      <div className="relative z-10 mx-auto w-full max-w-[976px] px-6 pb-[210px] pt-16 sm:px-8 sm:pb-[290px] sm:pt-20 lg:px-0 lg:pb-[340px]">
         {/* Main columns */}
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.35fr_2fr] lg:gap-10">
           {/* Brand */}
@@ -146,7 +177,7 @@ export default function Footer() {
                 height={23}
               />
             </Link>
-            <p className="mt-4 max-w-[270px] text-[13px] leading-relaxed text-[#5e5c57]">
+            <p className="mt-4 max-w-[270px] text-[13px] leading-relaxed text-[#4a4843]">
               Codreal turns ideas into websites, apps, and workflows that people
               love to use.
             </p>
@@ -158,7 +189,7 @@ export default function Footer() {
                   aria-label={label}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex size-8 items-center justify-center rounded-[8px] border border-black/[0.1] bg-white/75 text-[#27272a] backdrop-blur-sm transition-colors hover:border-[#cc540e]/40 hover:text-[#cc540e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cc540e]"
+                  className="inline-flex size-8 items-center justify-center rounded-[8px] border border-black/[0.12] bg-white/70 text-[#27272a] backdrop-blur-sm transition-colors hover:border-[#cc540e]/45 hover:text-[#cc540e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#cc540e]"
                 >
                   {icon}
                 </Link>
@@ -183,7 +214,7 @@ export default function Footer() {
                           {...(isExternal
                             ? { target: "_blank", rel: "noreferrer" }
                             : {})}
-                          className="text-[12.5px] text-[#5e5c57] transition-colors hover:text-[#141311]"
+                          className="text-[12.5px] text-[#4a4843] transition-colors hover:text-[#141311]"
                         >
                           {label}
                         </Link>
@@ -196,90 +227,19 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Hairline divider + copyright row */}
-        <div className="mt-14 flex flex-col items-start justify-between gap-3 border-t border-black/[0.08] py-6 text-[11.5px] text-[#5e5c57] sm:flex-row sm:items-center">
+        {/* Hairline divider + copyright row floating in the pale mist above the dune peaks */}
+        <div className="mt-14 flex flex-col items-start justify-between gap-3 border-t border-black/[0.1] pt-5 text-[11.5px] text-[#4a4843] sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} Codreal. All rights reserved.</p>
           <p>
             Built with care by{" "}
             <Link
               href="/"
-              className="font-medium text-[#141311] underline decoration-black/20 underline-offset-4 transition-colors hover:text-[#cc540e] hover:decoration-[#cc540e]/40"
+              className="font-medium text-[#141311] underline decoration-black/25 underline-offset-4 transition-colors hover:text-[#cc540e] hover:decoration-[#cc540e]/45"
             >
               Codreal
             </Link>
           </p>
         </div>
-      </div>
-
-      {/* Minimalist grainy dune horizon matched to site width & feathered */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none relative z-0 mx-auto -mt-8 h-[160px] w-full max-w-[976px] overflow-hidden sm:h-[210px]"
-        style={{
-          maskImage:
-            "linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 42%, #000 100%)",
-          WebkitMaskImage:
-            "linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 42%, #000 100%)",
-          maskComposite: "intersect",
-          WebkitMaskComposite: "source-in",
-        }}
-      >
-        <svg
-          className="absolute inset-0 h-full w-full"
-          viewBox="0 0 1440 220"
-          preserveAspectRatio="none"
-        >
-          <defs>
-            <linearGradient id="ftr-dune-1" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#d4d4d8" stopOpacity="0.6" />
-              <stop offset="48%" stopColor="#a1a1aa" stopOpacity="0.5" />
-              <stop offset="100%" stopColor="#52525b" stopOpacity="0.45" />
-            </linearGradient>
-            <linearGradient id="ftr-dune-2" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#ffb366" stopOpacity="0.7" />
-              <stop offset="45%" stopColor="#f07e11" stopOpacity="0.76" />
-              <stop offset="100%" stopColor="#cc540e" stopOpacity="0.7" />
-            </linearGradient>
-            <linearGradient id="ftr-dune-3" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#b03a05" />
-              <stop offset="48%" stopColor="#27272a" />
-              <stop offset="100%" stopColor="#141311" />
-            </linearGradient>
-          </defs>
-
-          {/* Back misty charcoal ridge */}
-          <path
-            d="M-40 160 C 180 60, 420 15, 680 96 C 940 175, 1180 35, 1480 112 L 1480 240 L -40 240 Z"
-            fill="url(#ftr-dune-1)"
-          />
-          {/* Mid warm golden-orange dune */}
-          <path
-            d="M-40 132 C 220 198, 490 48, 790 120 C 1060 185, 1260 66, 1480 148 L 1480 240 L -40 240 Z"
-            fill="url(#ftr-dune-2)"
-          />
-          {/* Foreground deep burnt-orange to charcoal horizon */}
-          <path
-            d="M-40 188 C 280 118, 560 220, 880 148 C 1140 90, 1300 180, 1480 162 L 1480 240 L -40 240 Z"
-            fill="url(#ftr-dune-3)"
-          />
-        </svg>
-
-        {/* Subtle analog film grain overlay */}
-        <svg
-          className="absolute inset-0 h-full w-full opacity-[0.28] mix-blend-overlay"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <filter id="ftr-grain">
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency="0.85"
-              numOctaves="3"
-              stitchTiles="stitch"
-            />
-            <feColorMatrix type="saturate" values="0" />
-          </filter>
-          <rect width="100%" height="100%" filter="url(#ftr-grain)" />
-        </svg>
       </div>
     </footer>
   );

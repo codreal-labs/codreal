@@ -66,7 +66,7 @@ export default function ConversionCard() {
   return (
     <article
       ref={cardRef}
-      className="relative flex flex-col justify-between overflow-hidden rounded-[22px] border border-black/[0.06] bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)] lg:row-span-2"
+      className="relative flex h-full flex-col justify-between overflow-hidden rounded-[22px] border border-black/[0.08] bg-white p-6 shadow-[0_2px_6px_rgba(0,0,0,0.03),0_12px_28px_rgba(0,0,0,0.055)]"
     >
       {/* Miniature website that starts sharp/ordered, blurs behind "Click here", and snaps back on click */}
       <div className="relative flex min-h-[208px] flex-1 items-center justify-center">

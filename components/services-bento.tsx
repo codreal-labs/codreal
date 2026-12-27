@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Space_Grotesk } from "next/font/google";
+import AiAppsCard from "./ai-apps-card";
 import ConversionCard from "./conversion-card";
 import SaasCityCard from "./saas-city-card";
 
@@ -7,15 +8,6 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   weight: "variable",
 });
-
-const marqueeItems = [
-  "SaaS Builds",
-  "AI Applications",
-  "Automated Workflows",
-  "Conversion Websites",
-  "Multi-Tenant Auth",
-  "API Pipelines",
-];
 
 const workflowTools = [
   {
@@ -182,57 +174,48 @@ export default function ServicesBento() {
           animation: srv-dash 0.95s linear infinite;
         }
 
+        @keyframes srv-float {
+          0%, 100% {
+            transform: translateY(0px);
+          }
+          50% {
+            transform: translateY(-5px);
+          }
+        }
+
+        .srv-float-a {
+          animation: srv-float 3.6s ease-in-out infinite;
+        }
+
+        .srv-float-b {
+          animation: srv-float 4.2s ease-in-out -1.2s infinite;
+        }
+
+        .srv-float-c {
+          animation: srv-float 3.9s ease-in-out -2.2s infinite;
+        }
+
         @media (prefers-reduced-motion: reduce) {
           .srv-marquee-track,
           .srv-marquee-track-slow,
           .srv-flow-line,
-          .srv-flow-line-accent {
+          .srv-flow-line-accent,
+          .srv-float-a,
+          .srv-float-b,
+          .srv-float-c {
             animation: none;
           }
         }
       `}</style>
 
-      <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-[1.25fr_1fr_1.05fr] lg:grid-rows-[68px_minmax(250px,auto)_74px]">
-        {/* 1. Left tall card — SaaS Product Builds interactive isometric city */}
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.18fr_1fr_1.02fr]">
+        {/* Row 1: 3 balanced main service cards */}
         <SaasCityCard />
 
-        {/* 2. Center main card — Conversion Focused Websites (spans rows 1–2) */}
         <ConversionCard />
 
-        {/* 3. Top-right pill marquee strip */}
-        <div
-          aria-hidden="true"
-          className="relative flex h-[68px] items-center overflow-hidden rounded-[20px] border border-black/[0.06] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
-        >
-          <div
-            className="w-full overflow-hidden"
-            style={{
-              maskImage:
-                "linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%)",
-              WebkitMaskImage:
-                "linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%)",
-            }}
-          >
-            <div className="srv-marquee-track gap-2.5">
-              {[...marqueeItems, ...marqueeItems].map((item, i) => (
-                <span
-                  key={`${item}-${i}`}
-                  className="inline-flex shrink-0 items-center gap-2 rounded-[10px] border border-black/[0.07] bg-[#fafaf9] px-3 py-1.5 text-[11.5px] font-medium text-[#27272a]"
-                >
-                  <span
-                    className={`size-2 rounded-[3px] ${
-                      i % 2 === 0 ? "bg-[#cc540e]" : "bg-[#27272a]"
-                    }`}
-                  />
-                  {item}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* 4. Mid-right card — Automated Workflows (minimalist node diagram) */}
-        <article className="flex flex-col rounded-[22px] border border-black/[0.06] bg-white p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+        {/* Automated Workflows */}
+        <article className="flex h-full flex-col rounded-[22px] border border-black/[0.08] bg-white p-5 shadow-[0_2px_6px_rgba(0,0,0,0.03),0_12px_28px_rgba(0,0,0,0.055)]">
           <div
             className="relative mb-4 h-[154px] w-full overflow-hidden rounded-[14px] border border-black/[0.05] bg-[#fafaf9]"
             style={{
@@ -363,37 +346,56 @@ export default function ServicesBento() {
           </div>
         </article>
 
-        {/* 5. Bottom wide strip — AI-Powered Applications */}
-        <article className="flex flex-col justify-center gap-4 overflow-hidden rounded-[20px] border border-black/[0.06] bg-white px-6 py-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:flex-row sm:items-center sm:gap-6 lg:col-span-2 lg:h-[74px] lg:py-0">
-          <div className="shrink-0">
-            <h2 className="whitespace-nowrap text-[13px] font-semibold tracking-[-0.02em] text-[#141311]">
-              AI-Powered Applications
-            </h2>
-            <p className="whitespace-nowrap text-[11px] text-[#71717a]">
-              Copilots, RAG &amp; smart agents
-            </p>
-          </div>
+        {/* Row 2, Col 1 (below SaaS Product Builds) — AI-Powered Applications */}
+        <AiAppsCard />
 
-          <div
-            className="min-w-0 flex-1 overflow-hidden"
-            style={{
-              maskImage:
-                "linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%)",
-              WebkitMaskImage:
-                "linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%)",
-            }}
+        {/* Row 2, Col 2–3: Faster Execution */}
+        <article className="flex items-center gap-6 rounded-[24px] border border-black/[0.08] bg-white px-7 py-5 shadow-[0_2px_6px_rgba(0,0,0,0.03),0_12px_28px_rgba(0,0,0,0.055)] lg:col-span-2">
+          <svg
+            aria-hidden="true"
+            className="size-[68px] shrink-0"
+            viewBox="0 0 80 80"
+            fill="none"
           >
-            <div className="srv-marquee-track-slow gap-2.5">
-              {[...workflowTools, ...workflowTools].map((tool, i) => (
-                <div
-                  key={`${tool.name}-${i}`}
-                  title={tool.name}
-                  className="flex size-10 shrink-0 items-center justify-center rounded-[11px] border border-black/[0.07] bg-[#fafaf9]"
-                >
-                  {tool.icon}
-                </div>
-              ))}
-            </div>
+            <defs>
+              <radialGradient id="srv-blob-base" cx="38%" cy="22%" r="86%">
+                <stop offset="0%" stopColor="#ffdfa0" />
+                <stop offset="30%" stopColor="#ffa23d" />
+                <stop offset="68%" stopColor="#ff5a0a" />
+                <stop offset="100%" stopColor="#e81d00" />
+              </radialGradient>
+              <radialGradient id="srv-blob-glow" cx="28%" cy="18%" r="42%">
+                <stop offset="0%" stopColor="#fff7e0" stopOpacity="0.9" />
+                <stop offset="100%" stopColor="#ff9b2e" stopOpacity="0" />
+              </radialGradient>
+              <radialGradient id="srv-blob-rim" cx="72%" cy="68%" r="38%">
+                <stop offset="0%" stopColor="#ffc07a" stopOpacity="0.45" />
+                <stop offset="100%" stopColor="#ff3300" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+            <path
+              d="M46.5 11.5c5.8-5.2 14.5-1.2 12.1 6.4l-6.4 17.6c-1.1 3.1 1.1 6.3 4.4 6.6l7.8.7c6.8.6 10.1 8.8 5 13.4L34.2 71.1c-5.9 5.3-14.9.8-12.5-6.8l6.2-17.2c1.1-3.1-1.1-6.4-4.4-6.7l-7.5-.7c-6.8-.6-9.9-8.8-4.7-13.4L46.5 11.5Z"
+              fill="url(#srv-blob-base)"
+              style={{
+                filter: "drop-shadow(0 8px 18px rgba(232, 29, 0, 0.24))",
+              }}
+            />
+            <path
+              d="M46.5 11.5c5.8-5.2 14.5-1.2 12.1 6.4l-6.4 17.6c-1.1 3.1 1.1 6.3 4.4 6.6l7.8.7c6.8.6 10.1 8.8 5 13.4L34.2 71.1c-5.9 5.3-14.9.8-12.5-6.8l6.2-17.2c1.1-3.1-1.1-6.4-4.4-6.7l-7.5-.7c-6.8-.6-9.9-8.8-4.7-13.4L46.5 11.5Z"
+              fill="url(#srv-blob-glow)"
+            />
+            <path
+              d="M46.5 11.5c5.8-5.2 14.5-1.2 12.1 6.4l-6.4 17.6c-1.1 3.1 1.1 6.3 4.4 6.6l7.8.7c6.8.6 10.1 8.8 5 13.4L34.2 71.1c-5.9 5.3-14.9.8-12.5-6.8l6.2-17.2c1.1-3.1-1.1-6.4-4.4-6.7l-7.5-.7c-6.8-.6-9.9-8.8-4.7-13.4L46.5 11.5Z"
+              fill="url(#srv-blob-rim)"
+            />
+          </svg>
+          <div className="min-w-0">
+            <h2 className="text-[1.75rem] font-medium leading-[1.05] tracking-[-0.03em] text-[#141311] sm:text-[2rem]">
+              Faster Execution
+            </h2>
+            <p className="mt-1.5 text-[14px] text-[#71717a]">
+              Ship production-ready features in days, not quarters.
+            </p>
           </div>
         </article>
       </div>

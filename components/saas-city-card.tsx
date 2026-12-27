@@ -726,7 +726,7 @@ export default function SaasCityCard() {
   }, []);
 
   return (
-    <article className="flex h-full flex-col justify-between overflow-hidden rounded-[22px] border border-black/[0.06] bg-white text-[#141311] shadow-[0_1px_2px_rgba(0,0,0,0.03)] lg:row-span-3">
+    <article className="flex h-full flex-col justify-between overflow-hidden rounded-[22px] border border-black/[0.08] bg-white text-[#141311] shadow-[0_2px_6px_rgba(0,0,0,0.03),0_12px_28px_rgba(0,0,0,0.055)]">
       <div className="w-full pt-2">
         <canvas
           key="arch-city-v5"
