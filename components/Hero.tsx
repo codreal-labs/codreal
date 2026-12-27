@@ -28,7 +28,7 @@ function FeatheredLines() {
 
 export default function Hero() {
   return (
-    <section className="overflow-x-clip bg-background text-[#141311]">
+    <section className="flex min-h-[calc(100svh-80px)] items-center overflow-x-clip bg-background text-[#141311]">
       <style>{`
         @keyframes codreal-hero-selection-grow {
           0% {
@@ -52,9 +52,9 @@ export default function Hero() {
 
         @keyframes codreal-hero-selection-pointer {
           0% {
-            left: calc(100% + 0.35em);
-            top: calc(100% + 0.05em);
-            opacity: 0;
+            left: -50vw;
+            top: 52%;
+            opacity: 1;
             animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
           }
           16% {
@@ -87,7 +87,7 @@ export default function Hero() {
             stroke-dashoffset: 0;
           }
           to {
-            stroke-dashoffset: -50;
+            stroke-dashoffset: -25;
           }
         }
 
@@ -137,31 +137,73 @@ export default function Hero() {
         }
 
         .codreal-hero-wind-1 {
-          stroke: rgba(113, 113, 122, 0.38);
-          stroke-width: 1;
-          stroke-dasharray: 16 34;
-          animation: codreal-hero-air-wind 1.05s linear infinite;
+          stroke: rgba(113, 113, 122, 0.36);
+          stroke-width: 0.85;
+          stroke-dasharray: 5 20;
+          animation: codreal-hero-air-wind 0.62s linear -0.1s infinite;
         }
 
         .codreal-hero-wind-2 {
-          stroke: rgba(161, 161, 170, 0.46);
-          stroke-width: 1.1;
-          stroke-dasharray: 14 36;
-          animation: codreal-hero-air-wind 1.25s linear infinite;
+          stroke: rgba(161, 161, 170, 0.48);
+          stroke-width: 0.9;
+          stroke-dasharray: 4 21;
+          animation: codreal-hero-air-wind 0.78s linear -0.34s infinite;
         }
 
         .codreal-hero-wind-3 {
           stroke: rgba(113, 113, 122, 0.32);
-          stroke-width: 0.9;
-          stroke-dasharray: 18 32;
-          animation: codreal-hero-air-wind 0.95s linear infinite;
+          stroke-width: 0.8;
+          stroke-dasharray: 6 19;
+          animation: codreal-hero-air-wind 0.56s linear -0.22s infinite;
         }
 
         .codreal-hero-wind-4 {
+          stroke: rgba(161, 161, 170, 0.44);
+          stroke-width: 0.9;
+          stroke-dasharray: 4 21;
+          animation: codreal-hero-air-wind 0.72s linear -0.45s infinite;
+        }
+
+        .codreal-hero-wind-5 {
+          stroke: rgba(113, 113, 122, 0.38);
+          stroke-width: 0.8;
+          stroke-dasharray: 5 20;
+          animation: codreal-hero-air-wind 0.66s linear -0.05s infinite;
+        }
+
+        .codreal-hero-wind-6 {
           stroke: rgba(161, 161, 170, 0.42);
-          stroke-width: 1;
-          stroke-dasharray: 12 38;
-          animation: codreal-hero-air-wind 1.15s linear infinite;
+          stroke-width: 0.95;
+          stroke-dasharray: 7 18;
+          animation: codreal-hero-air-wind 0.58s linear -0.29s infinite;
+        }
+
+        .codreal-hero-wind-7 {
+          stroke: rgba(113, 113, 122, 0.34);
+          stroke-width: 0.8;
+          stroke-dasharray: 4 21;
+          animation: codreal-hero-air-wind 0.82s linear -0.51s infinite;
+        }
+
+        .codreal-hero-wind-8 {
+          stroke: rgba(161, 161, 170, 0.46);
+          stroke-width: 0.85;
+          stroke-dasharray: 6 19;
+          animation: codreal-hero-air-wind 0.64s linear -0.17s infinite;
+        }
+
+        .codreal-hero-wind-9 {
+          stroke: rgba(113, 113, 122, 0.36);
+          stroke-width: 0.75;
+          stroke-dasharray: 5 20;
+          animation: codreal-hero-air-wind 0.74s linear -0.39s infinite;
+        }
+
+        .codreal-hero-wind-10 {
+          stroke: rgba(161, 161, 170, 0.44);
+          stroke-width: 0.85;
+          stroke-dasharray: 4 21;
+          animation: codreal-hero-air-wind 0.6s linear -0.13s infinite;
         }
 
         .codreal-hero-selection-pointer {
@@ -234,22 +276,52 @@ export default function Hero() {
                       <path
                         pathLength="100"
                         className="codreal-hero-wind-path codreal-hero-wind-1"
-                        d="M-8 12 C 16 8, 36 16, 60 11 C 82 7, 98 15, 120 10"
+                        d="M-8 6 C 18 3, 42 9, 68 5 C 88 2, 104 8, 120 5"
                       />
                       <path
                         pathLength="100"
                         className="codreal-hero-wind-path codreal-hero-wind-2"
-                        d="M-8 24 C 18 28, 42 20, 68 24 C 88 28, 102 21, 120 24"
+                        d="M-8 12 C 16 15, 38 9, 62 13 C 84 16, 102 10, 120 12"
                       />
                       <path
                         pathLength="100"
                         className="codreal-hero-wind-path codreal-hero-wind-3"
-                        d="M-8 38 C 16 34, 38 42, 62 37 C 84 33, 100 41, 120 36"
+                        d="M-8 18 C 20 15, 44 21, 70 17 C 90 14, 106 20, 120 17"
                       />
                       <path
                         pathLength="100"
                         className="codreal-hero-wind-path codreal-hero-wind-4"
-                        d="M-8 50 C 18 54, 42 46, 68 50 C 88 53, 102 47, 120 50"
+                        d="M-8 24 C 18 27, 42 21, 66 25 C 86 28, 102 22, 120 24"
+                      />
+                      <path
+                        pathLength="100"
+                        className="codreal-hero-wind-path codreal-hero-wind-5"
+                        d="M-8 30 C 16 27, 40 33, 64 29 C 86 26, 104 32, 120 29"
+                      />
+                      <path
+                        pathLength="100"
+                        className="codreal-hero-wind-path codreal-hero-wind-6"
+                        d="M-8 36 C 20 39, 44 33, 68 37 C 88 40, 104 34, 120 36"
+                      />
+                      <path
+                        pathLength="100"
+                        className="codreal-hero-wind-path codreal-hero-wind-7"
+                        d="M-8 42 C 18 39, 42 45, 66 41 C 86 38, 102 44, 120 41"
+                      />
+                      <path
+                        pathLength="100"
+                        className="codreal-hero-wind-path codreal-hero-wind-8"
+                        d="M-8 48 C 16 51, 38 45, 64 49 C 84 52, 102 46, 120 48"
+                      />
+                      <path
+                        pathLength="100"
+                        className="codreal-hero-wind-path codreal-hero-wind-9"
+                        d="M-8 53 C 20 50, 44 56, 70 52 C 90 49, 106 55, 120 52"
+                      />
+                      <path
+                        pathLength="100"
+                        className="codreal-hero-wind-path codreal-hero-wind-10"
+                        d="M-8 57 C 18 59, 40 55, 66 58 C 86 60, 102 55, 120 57"
                       />
                     </svg>
                   </span>
@@ -297,7 +369,7 @@ export default function Hero() {
               className="relative z-10 inline-flex flex-1 items-center justify-center whitespace-nowrap rounded-[10px] px-5 py-3 text-sm font-semibold tracking-[-0.01em] text-white transition-[filter,transform] duration-150 hover:brightness-105 active:translate-y-px active:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d4550b]"
               style={{
                 background:
-                  "linear-gradient(180deg, #f07e11 0%, #d4550b 55%, #b03a05 100%)",
+                  "linear-gradient(180deg, #ffa033 0%, #f07e11 38%, #d4550b 72%, #b03a05 100%)",
               }}
             >
               book a meeting
