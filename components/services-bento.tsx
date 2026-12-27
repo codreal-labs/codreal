@@ -208,19 +208,16 @@ export default function ServicesBento() {
         }
       `}</style>
 
-      <div className="flex flex-col gap-4">
-        {/* Top Row: Wide horizontal SaaS card + Conversion card */}
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1.52fr_1fr]">
-          <SaasCityCard />
-          <ConversionCard />
-        </div>
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[0.92fr_1.08fr]">
+        {/* Left column: Full-height SaaS Product Builds spanning both right rows */}
+        <SaasCityCard />
 
-        {/* Bottom Row: Automated Workflows + AI-Powered Applications + Tall orange Faster Execution */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-[1.12fr_1.12fr_0.58fr]">
+        {/* Right column: Compact Automated Workflows on top, Conversion + AI Apps side by side below */}
+        <div className="flex flex-col gap-4">
           {/* Automated Workflows */}
-          <article className="flex h-full flex-col rounded-[22px] border border-black/[0.08] bg-white p-5 shadow-[0_2px_6px_rgba(0,0,0,0.03),0_12px_28px_rgba(0,0,0,0.055)]">
+          <article className="flex flex-col rounded-[22px] border border-black/[0.08] bg-white p-4 shadow-[0_2px_6px_rgba(0,0,0,0.03),0_12px_28px_rgba(0,0,0,0.055)] sm:p-5">
             <div
-              className="relative mb-4 h-[126px] w-full overflow-hidden rounded-[14px] border border-black/[0.05] bg-[#fafaf9]"
+              className="relative mb-3.5 h-[108px] w-full overflow-hidden rounded-[14px] border border-black/[0.05] bg-[#fafaf9]"
               style={{
                 backgroundImage:
                   "radial-gradient(rgba(20, 19, 17, 0.09) 0.85px, transparent 0.85px)",
@@ -263,7 +260,7 @@ export default function ServicesBento() {
 
                 {/* Left top orange mail tile */}
                 <div
-                  className="absolute left-[14.9%] top-[27.3%] flex size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[9px] border border-[#b03a05]/30 text-white shadow-[0_2px_8px_rgba(204,84,14,0.18)]"
+                  className="absolute left-[14.9%] top-[27.3%] flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[9px] border border-[#b03a05]/30 text-white shadow-[0_2px_8px_rgba(204,84,14,0.18)]"
                   style={{
                     background:
                       "linear-gradient(180deg, #f07e11 0%, #cc540e 100%)",
@@ -271,7 +268,7 @@ export default function ServicesBento() {
                 >
                   <svg
                     aria-hidden="true"
-                    className="size-[15px]"
+                    className="size-[14px]"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -285,10 +282,10 @@ export default function ServicesBento() {
                 </div>
 
                 {/* Left bottom white table tile */}
-                <div className="absolute left-[14.9%] top-[72.7%] flex size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[9px] border border-black/[0.1] bg-white text-[#27272a] shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
+                <div className="absolute left-[14.9%] top-[72.7%] flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[9px] border border-black/[0.1] bg-white text-[#27272a] shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
                   <svg
                     aria-hidden="true"
-                    className="size-[15px]"
+                    className="size-[14px]"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -304,8 +301,8 @@ export default function ServicesBento() {
                 </div>
 
                 {/* Center Codreal hub */}
-                <div className="absolute left-1/2 top-1/2 flex size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[9px] border border-black/[0.12] bg-white shadow-[0_2px_10px_rgba(20,19,17,0.05)]">
-                  <span className="relative inline-block h-[11px] w-[22px] overflow-hidden">
+                <div className="absolute left-1/2 top-1/2 flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[9px] border border-black/[0.12] bg-white shadow-[0_2px_10px_rgba(20,19,17,0.05)]">
+                  <span className="relative inline-block h-[10px] w-[20px] overflow-hidden">
                     <Image
                       src="/logo.svg"
                       alt="Codreal"
@@ -317,10 +314,10 @@ export default function ServicesBento() {
                 </div>
 
                 {/* Right orange-bordered calendar check tile */}
-                <div className="absolute left-[84.3%] top-[33.8%] flex size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[9px] border border-[#cc540e]/50 bg-white text-[#141311] shadow-[0_2px_8px_rgba(204,84,14,0.08)]">
+                <div className="absolute left-[84.3%] top-[33.8%] flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[9px] border border-[#cc540e]/50 bg-white text-[#141311] shadow-[0_2px_8px_rgba(204,84,14,0.08)]">
                   <svg
                     aria-hidden="true"
-                    className="size-[15px]"
+                    className="size-[14px]"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -338,10 +335,10 @@ export default function ServicesBento() {
             </div>
 
             <div className="mt-auto">
-              <h2 className="text-[1.05rem] font-semibold tracking-[-0.025em] text-[#141311]">
+              <h2 className="text-[1.02rem] font-semibold tracking-[-0.025em] text-[#141311]">
                 Automated Workflows
               </h2>
-              <p className="mt-1.5 text-[12px] leading-relaxed text-[#5e5c57]">
+              <p className="mt-1 text-[12px] leading-relaxed text-[#5e5c57]">
                 Link your favorite tools and skip the busywork. We build reliable
                 workflows that run on their own so your team can focus on what
                 matters.
@@ -349,51 +346,11 @@ export default function ServicesBento() {
             </div>
           </article>
 
-          <AiAppsCard />
-
-          {/* Tall narrow brand-orange Faster Execution card */}
-          <article
-            className="flex h-full flex-col justify-between gap-6 rounded-[22px] border border-[#b03a05]/30 p-5 text-white shadow-[0_6px_24px_rgba(176,58,5,0.22)] sm:col-span-2 lg:col-span-1"
-            style={{
-              background:
-                "linear-gradient(180deg, #ffa033 0%, #f07e11 38%, #d4550b 72%, #b03a05 100%)",
-            }}
-          >
-            <svg
-              aria-hidden="true"
-              className="size-[40px] shrink-0"
-              viewBox="0 0 80 80"
-              fill="none"
-            >
-              <defs>
-                <linearGradient
-                  id="srv-blob-white"
-                  x1="0%"
-                  y1="0%"
-                  x2="0%"
-                  y2="100%"
-                >
-                  <stop offset="0%" stopColor="#ffffff" />
-                  <stop offset="100%" stopColor="#ffedd5" stopOpacity="0.88" />
-                </linearGradient>
-              </defs>
-              <path
-                d="M46.5 11.5c5.8-5.2 14.5-1.2 12.1 6.4l-6.4 17.6c-1.1 3.1 1.1 6.3 4.4 6.6l7.8.7c6.8.6 10.1 8.8 5 13.4L34.2 71.1c-5.9 5.3-14.9.8-12.5-6.8l6.2-17.2c1.1-3.1-1.1-6.4-4.4-6.7l-7.5-.7c-6.8-.6-9.9-8.8-4.7-13.4L46.5 11.5Z"
-                fill="url(#srv-blob-white)"
-              />
-            </svg>
-
-            <div>
-              <h2 className="text-[1.3rem] font-medium leading-[1.1] tracking-[-0.03em] text-white">
-                Faster
-                <br />
-                Execution
-              </h2>
-              <p className="mt-2 text-[12px] leading-relaxed text-white/90">
-                Ship production-ready features in days, not quarters.
-              </p>
-            </div>
-          </article>
+          {/* Bottom-right split pair */}
+          <div className="grid flex-1 grid-cols-1 gap-4 sm:grid-cols-2">
+            <ConversionCard />
+            <AiAppsCard />
+          </div>
         </div>
       </div>
     </div>

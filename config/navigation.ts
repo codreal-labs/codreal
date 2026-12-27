@@ -6,7 +6,7 @@ export type NavigationItem = {
 export const navigationItems = [
   { label: "Services", href: "/#services" },
   { label: "Products", href: "/products" },
-  { label: "Work", href: "/work" },
+  { label: "Work", href: "/#work" },
   { label: "About", href: "/about" },
 ] as const satisfies readonly NavigationItem[];
 

@@ -211,10 +211,10 @@ export default function AiAppsCard() {
   }, []);
 
   return (
-    <article className="flex h-full flex-col justify-between overflow-hidden rounded-[22px] border border-black/[0.08] bg-white p-5 shadow-[0_2px_6px_rgba(0,0,0,0.03),0_12px_28px_rgba(0,0,0,0.055)]">
+    <article className="flex h-full flex-col justify-between overflow-hidden rounded-[22px] border border-black/[0.08] bg-white p-4 shadow-[0_2px_6px_rgba(0,0,0,0.03),0_12px_28px_rgba(0,0,0,0.055)] sm:p-5">
       {/* Calm stationary tile collage — individual tiles slowly cross-fade to random apps */}
-      <div className="relative flex min-h-[126px] flex-1 items-center justify-center py-2">
-        <div className="relative h-[116px] w-full max-w-[238px]">
+      <div className="relative flex min-h-[104px] flex-1 items-center justify-center py-1">
+        <div className="relative h-[108px] w-full max-w-[196px]">
           {SLOTS.map((pos, slotIdx) => {
             const app = APPS[slotAppIndices[slotIdx]];
             const isFading = fadingSlots.includes(slotIdx);
@@ -222,7 +222,7 @@ export default function AiAppsCard() {
               <div
                 key={slotIdx}
                 title={app.label}
-                className={`absolute flex size-10 items-center justify-center rounded-[12px] border border-black/[0.07] bg-white shadow-[0_6px_16px_rgba(0,0,0,0.06)] transition-all duration-[420ms] ease-out ${pos} ${
+                className={`absolute flex size-9 items-center justify-center rounded-[11px] border border-black/[0.07] bg-white shadow-[0_6px_16px_rgba(0,0,0,0.06)] transition-all duration-[420ms] ease-out ${pos} ${
                   isFading ? "scale-90 opacity-0" : "scale-100 opacity-100"
                 }`}
               >
@@ -233,11 +233,11 @@ export default function AiAppsCard() {
         </div>
       </div>
 
-      <div className="mt-4">
-        <h2 className="text-[1.05rem] font-semibold leading-snug tracking-[-0.025em] text-[#141311]">
+      <div className="mt-3">
+        <h2 className="text-[1rem] font-semibold leading-snug tracking-[-0.025em] text-[#141311]">
           AI-Powered Applications
         </h2>
-        <p className="mt-1.5 text-[12px] leading-relaxed text-[#5e5c57]">
+        <p className="mt-1 text-[12px] leading-relaxed text-[#5e5c57]">
           Custom copilots, RAG assistants, and smart agents wired straight into
           your product and data.
         </p>

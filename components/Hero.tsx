@@ -212,6 +212,28 @@ export default function Hero() {
           opacity: 0;
           animation: codreal-hero-selection-pointer
             var(--codreal-hero-selection-duration) linear 1 forwards;
+          transition: opacity 160ms ease;
+        }
+
+        html.codreal-cursor-scrolled .codreal-hero-selection-pointer {
+          opacity: 0 !important;
+        }
+
+        .codreal-srv-selection {
+          transform: scaleX(var(--srv-sel-progress, 0));
+          transform-origin: left center;
+          opacity: 1;
+        }
+
+        .codreal-srv-selection-edge {
+          left: calc(var(--srv-sel-progress, 0) * 100%);
+          opacity: 0;
+          transition: opacity 120ms ease;
+        }
+
+        [data-cursor-select="services"][data-selected="true"]
+          .codreal-srv-selection-edge {
+          opacity: 1;
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -261,7 +283,10 @@ export default function Hero() {
               <span className="block">Your idea deserves</span>
               <span className="block">
                 to be{" "}
-                <span className="codreal-hero-selection-target relative inline-block px-1.5 pb-0.5 text-[#141311] sm:px-2 sm:pb-1">
+                <span
+                  data-cursor-anchor="hero"
+                  className="codreal-hero-selection-target relative inline-block px-1.5 pb-0.5 text-[#141311] sm:px-2 sm:pb-1"
+                >
                   <span
                     aria-hidden="true"
                     className="codreal-hero-selection pointer-events-none absolute inset-0 z-0 overflow-hidden border-y border-[#cc540e]/45"
