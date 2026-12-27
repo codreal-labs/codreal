@@ -66,11 +66,11 @@ export default function ConversionCard() {
   return (
     <article
       ref={cardRef}
-      className="relative flex h-full flex-col justify-between overflow-hidden rounded-[22px] border border-black/[0.08] bg-white p-6 shadow-[0_2px_6px_rgba(0,0,0,0.03),0_12px_28px_rgba(0,0,0,0.055)]"
+      className="relative flex h-full flex-col justify-between overflow-hidden rounded-[22px] border border-black/[0.08] bg-white p-5 shadow-[0_2px_6px_rgba(0,0,0,0.03),0_12px_28px_rgba(0,0,0,0.055)]"
     >
       {/* Miniature website that starts sharp/ordered, blurs behind "Click here", and snaps back on click */}
-      <div className="relative flex min-h-[208px] flex-1 items-center justify-center">
-        <div className="relative h-[156px] w-full max-w-[232px]">
+      <div className="relative flex min-h-[126px] flex-1 items-center justify-center py-2">
+        <div className="relative h-[126px] w-full max-w-[208px]">
           {/* Only the UI boxes — no outer browser frame or dots */}
           <div
             aria-hidden="true"
@@ -82,69 +82,69 @@ export default function ConversionCard() {
           >
             {/* 1. Navbar row */}
             <div
-              className={`absolute left-0 right-0 top-2 flex items-center justify-between ${ease}`}
+              className={`absolute left-0 right-0 top-1.5 flex items-center justify-between ${ease}`}
               style={{
                 transform: ordered
                   ? "translate(0px, 0px) rotate(0deg)"
-                  : "translate(-10px, 8px) rotate(-6deg)",
+                  : "translate(-8px, 6px) rotate(-6deg)",
               }}
             >
-              <span className="h-2.5 w-8 rounded-[3px] bg-[#27272a]" />
+              <span className="h-2 w-7 rounded-[2px] bg-[#27272a]" />
               <div className="flex items-center gap-1.5">
-                <span className="h-1.5 w-5 rounded-full bg-black/15" />
-                <span className="h-1.5 w-5 rounded-full bg-black/15" />
-                <span className="h-1.5 w-5 rounded-full bg-black/15" />
+                <span className="h-1.5 w-4.5 rounded-full bg-black/15" />
+                <span className="h-1.5 w-4.5 rounded-full bg-black/15" />
+                <span className="h-1.5 w-4.5 rounded-full bg-black/15" />
               </div>
             </div>
 
             {/* 2. Hero headline block */}
             <div
-              className={`absolute left-0 top-[42px] flex flex-col gap-1.5 ${ease}`}
+              className={`absolute left-0 top-[34px] flex flex-col gap-1.5 ${ease}`}
               style={{
                 transform: ordered
                   ? "translate(0px, 0px) rotate(0deg)"
-                  : "translate(22px, 30px) rotate(10deg)",
+                  : "translate(18px, 24px) rotate(10deg)",
               }}
             >
-              <span className="h-3 w-[112px] rounded-[4px] bg-[#141311]" />
-              <span className="h-3 w-[84px] rounded-[4px] bg-[#27272a]" />
+              <span className="h-2.5 w-[100px] rounded-[3px] bg-[#141311]" />
+              <span className="h-2.5 w-[74px] rounded-[3px] bg-[#27272a]" />
             </div>
 
             {/* 3. Subcopy lines */}
             <div
-              className={`absolute left-0 top-[80px] flex flex-col gap-1.5 ${ease}`}
+              className={`absolute left-0 top-[66px] flex flex-col gap-1.5 ${ease}`}
               style={{
                 transform: ordered
                   ? "translate(0px, 0px) rotate(0deg)"
-                  : "translate(-14px, 24px) rotate(-10deg)",
+                  : "translate(-12px, 20px) rotate(-10deg)",
               }}
             >
-              <span className="h-1.5 w-[102px] rounded-full bg-[#a1a1aa]" />
-              <span className="h-1.5 w-[78px] rounded-full bg-[#d4d4d8]" />
+              <span className="h-1.5 w-[90px] rounded-full bg-[#a1a1aa]" />
+              <span className="h-1.5 w-[68px] rounded-full bg-[#d4d4d8]" />
             </div>
 
             {/* 4. Signature orange brand CTA button */}
             <span
-              className={`absolute left-0 top-[106px] h-5 w-[66px] rounded-[6px] ${ease}`}
+              className={`absolute left-0 top-[90px] h-4.5 w-[60px] rounded-[5px] ${ease}`}
               style={{
                 background:
                   "linear-gradient(180deg, #ffa033 0%, #f07e11 40%, #d4550b 100%)",
                 transform: ordered
                   ? "translate(0px, 0px) rotate(0deg)"
-                  : "translate(68px, -46px) rotate(-14deg)",
+                  : "translate(58px, -40px) rotate(-14deg)",
               }}
             />
 
             {/* 5. Secondary preview card on right */}
             <div
-              className={`absolute right-0 top-[42px] flex h-[84px] w-[80px] flex-col justify-between rounded-[10px] border border-black/[0.08] bg-white p-2 shadow-[0_2px_8px_rgba(0,0,0,0.04)] ${ease}`}
+              className={`absolute right-0 top-[34px] flex h-[74px] w-[74px] flex-col justify-between rounded-[9px] border border-black/[0.08] bg-white p-1.5 shadow-[0_2px_8px_rgba(0,0,0,0.04)] ${ease}`}
               style={{
                 transform: ordered
                   ? "translate(0px, 0px) rotate(0deg)"
-                  : "translate(-38px, -14px) rotate(12deg)",
+                  : "translate(-32px, -12px) rotate(12deg)",
               }}
             >
-              <span className="h-9 w-full rounded-[5px] bg-[#f4f1ec]" />
+              <span className="h-8 w-full rounded-[4px] bg-[#f4f1ec]" />
               <div className="flex flex-col gap-1">
                 <span className="h-1.5 w-full rounded-full bg-[#27272a]/25" />
                 <span className="h-1.5 w-2/3 rounded-full bg-[#cc540e]/45" />
@@ -162,7 +162,7 @@ export default function ConversionCard() {
               type="button"
               onClick={() => setPhase("ordered")}
               tabIndex={showButton ? 0 : -1}
-              className="inline-flex items-center justify-center rounded-full bg-[#141311] px-5 py-2 text-[12px] font-semibold tracking-[-0.01em] text-white shadow-[0_8px_22px_rgba(20,19,17,0.22)] transition-transform duration-200 hover:bg-[#cc540e] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#cc540e]"
+              className="inline-flex items-center justify-center rounded-full bg-[#141311] px-4 py-1.5 text-[11.5px] font-semibold tracking-[-0.01em] text-white shadow-[0_8px_22px_rgba(20,19,17,0.22)] transition-transform duration-200 hover:bg-[#cc540e] active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#cc540e]"
             >
               Click here
             </button>
@@ -170,11 +170,11 @@ export default function ConversionCard() {
         </div>
       </div>
 
-      <div className="relative z-10 mt-5">
-        <h2 className="text-[1.05rem] font-semibold tracking-[-0.025em] text-[#141311]">
+      <div className="relative z-10 mt-3">
+        <h2 className="text-[1rem] font-semibold leading-snug tracking-[-0.025em] text-[#141311]">
           Conversion Focused Websites
         </h2>
-        <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#5e5c57]">
+        <p className="mt-1.5 text-[12px] leading-relaxed text-[#5e5c57]">
           Clear, fast websites that lead visitors to the step that matters to
           your business.
         </p>

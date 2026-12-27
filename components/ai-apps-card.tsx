@@ -150,14 +150,14 @@ const APPS: AppItem[] = [
 
 // Fixed calm positions — zero bouncing
 const SLOTS = [
-  "left-[12%] top-[14px]",
-  "left-[36%] top-[4px]",
-  "left-[60%] top-[16px]",
-  "right-[2%] top-[8px]",
-  "left-[2%] top-[66px]",
-  "left-[25%] top-[74px]",
-  "left-[48%] top-[84px]",
-  "right-[10%] top-[68px]",
+  "left-[4%] top-[12px]",
+  "left-[30%] top-[2px]",
+  "left-[56%] top-[14px]",
+  "right-[2%] top-[4px]",
+  "left-[0%] top-[60px]",
+  "left-[26%] top-[68px]",
+  "left-[52%] top-[58px]",
+  "right-[2%] top-[66px]",
 ];
 
 export default function AiAppsCard() {
@@ -211,28 +211,30 @@ export default function AiAppsCard() {
   }, []);
 
   return (
-    <article className="flex flex-col justify-between overflow-hidden rounded-[22px] border border-black/[0.08] bg-white p-5 shadow-[0_2px_6px_rgba(0,0,0,0.03),0_12px_28px_rgba(0,0,0,0.055)]">
+    <article className="flex h-full flex-col justify-between overflow-hidden rounded-[22px] border border-black/[0.08] bg-white p-5 shadow-[0_2px_6px_rgba(0,0,0,0.03),0_12px_28px_rgba(0,0,0,0.055)]">
       {/* Calm stationary tile collage — individual tiles slowly cross-fade to random apps */}
-      <div className="relative mx-auto mb-3 h-[138px] w-full max-w-[270px]">
-        {SLOTS.map((pos, slotIdx) => {
-          const app = APPS[slotAppIndices[slotIdx]];
-          const isFading = fadingSlots.includes(slotIdx);
-          return (
-            <div
-              key={slotIdx}
-              title={app.label}
-              className={`absolute flex size-10 items-center justify-center rounded-[12px] border border-black/[0.07] bg-white shadow-[0_6px_16px_rgba(0,0,0,0.06)] transition-all duration-[420ms] ease-out ${pos} ${
-                isFading ? "scale-90 opacity-0" : "scale-100 opacity-100"
-              }`}
-            >
-              {app.icon}
-            </div>
-          );
-        })}
+      <div className="relative flex min-h-[126px] flex-1 items-center justify-center py-2">
+        <div className="relative h-[116px] w-full max-w-[238px]">
+          {SLOTS.map((pos, slotIdx) => {
+            const app = APPS[slotAppIndices[slotIdx]];
+            const isFading = fadingSlots.includes(slotIdx);
+            return (
+              <div
+                key={slotIdx}
+                title={app.label}
+                className={`absolute flex size-10 items-center justify-center rounded-[12px] border border-black/[0.07] bg-white shadow-[0_6px_16px_rgba(0,0,0,0.06)] transition-all duration-[420ms] ease-out ${pos} ${
+                  isFading ? "scale-90 opacity-0" : "scale-100 opacity-100"
+                }`}
+              >
+                {app.icon}
+              </div>
+            );
+          })}
+        </div>
       </div>
 
-      <div className="text-center">
-        <h2 className="text-[1.05rem] font-semibold tracking-[-0.025em] text-[#141311]">
+      <div className="mt-4">
+        <h2 className="text-[1.05rem] font-semibold leading-snug tracking-[-0.025em] text-[#141311]">
           AI-Powered Applications
         </h2>
         <p className="mt-1.5 text-[12px] leading-relaxed text-[#5e5c57]">

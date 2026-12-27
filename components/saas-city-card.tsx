@@ -726,22 +726,22 @@ export default function SaasCityCard() {
   }, []);
 
   return (
-    <article className="flex h-full flex-col justify-between overflow-hidden rounded-[22px] border border-black/[0.08] bg-white text-[#141311] shadow-[0_2px_6px_rgba(0,0,0,0.03),0_12px_28px_rgba(0,0,0,0.055)]">
-      <div className="w-full pt-2">
+    <article className="flex h-full flex-col overflow-hidden rounded-[22px] border border-black/[0.08] bg-white text-[#141311] shadow-[0_2px_6px_rgba(0,0,0,0.03),0_12px_28px_rgba(0,0,0,0.055)] sm:flex-row sm:items-center">
+      <div className="flex w-full shrink-0 items-center justify-center px-3 pt-2 sm:w-[54%] sm:py-2 sm:pl-4 sm:pr-0">
         <canvas
           key="arch-city-v5"
           ref={canvasRef}
           aria-label="Interactive isometric architectural city showing multi-tenant customer buildings"
-          className="block min-h-[220px] w-full touch-manipulation"
+          className="block min-h-[200px] w-full max-w-[300px] touch-manipulation"
           style={{ aspectRatio: "100 / 74" }}
         />
       </div>
 
-      <div className="px-6 pb-6 pt-1">
-        <h2 className="text-[1.1rem] font-semibold tracking-[-0.025em] text-[#141311]">
+      <div className="flex-1 px-6 pb-6 pt-1 sm:pl-4 sm:pr-7 sm:py-6">
+        <h2 className="text-[1.2rem] font-semibold tracking-[-0.025em] text-[#141311] sm:text-[1.35rem]">
           SaaS Product Builds
         </h2>
-        <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#5e5c57]">
+        <p className="mt-2 max-w-[28ch] text-[12.5px] leading-relaxed text-[#5e5c57]">
           From schema to launch. Auth, billing, dashboards, and multi-tenant
           scale built to grow.
         </p>
