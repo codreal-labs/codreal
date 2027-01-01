@@ -198,7 +198,7 @@ export default function ProductsPage() {
           <p className="products-coming-soon__subtitle">Stay tuned.</p>
           <a
             className="products-coming-soon__link"
-            href="mailto:codreal.official@gmail.com?subject=Let%27s%20talk"
+            href="mailto:contact@codreal.studio?subject=Let%27s%20talk"
           >
             Have an idea? Let&apos;s talk
           </a>

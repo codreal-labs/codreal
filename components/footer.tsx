@@ -177,10 +177,10 @@ export default function Footer() {
         <div>
           <h2 className="font-sans text-[14px] font-medium">Get In Touch</h2>
           <Link
-            href="mailto:codreal.official@gmail.com"
+            href="mailto:contact@codreal.studio"
             className="mt-3 inline-block text-[12px] text-[#777970] transition-colors hover:text-[#171815]"
           >
-            codreal.official@gmail.com
+            contact@codreal.studio
           </Link>
           <div className="mt-4 flex items-center gap-4">
             <Link

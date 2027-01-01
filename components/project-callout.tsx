@@ -16,7 +16,7 @@ export default function ProjectCallout() {
           internet actually cares about.
         </p>
         <Link
-          href="mailto:codreal.official@gmail.com?subject=Book%20a%20meeting"
+          href="mailto:contact@codreal.studio?subject=Book%20a%20meeting"
           className="mt-7 inline-flex min-w-[210px] items-center justify-center rounded-[9px] border border-[#ffb84c] bg-[linear-gradient(180deg,#ffad2f_0%,#f07e11_50%,#d4550b_100%)] px-6 py-3 text-[12px] font-semibold text-white shadow-[0_4px_8px_rgba(228,59,0,0.3),inset_0_1px_0_rgba(255,255,255,0.48)] transition-[filter,transform] duration-150 hover:-translate-y-px hover:brightness-105 active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#cc540e]"
         >
           book a meeting
