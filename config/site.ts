@@ -1,1 +1,1 @@
-export const siteUrl = "https://www.codreal.studio";
+export const siteUrl = "https://codreal.studio";
