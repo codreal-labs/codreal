@@ -16,7 +16,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Codreal — Design, Engineering & AI Studio",
+    default: "Codreal | Design, Engineering & AI Studio",
     template: "%s | Codreal",
   },
   description:
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteUrl,
     siteName: "Codreal",
-    title: "Codreal — Design, Engineering & AI Studio",
+    title: "Codreal | Design, Engineering & AI Studio",
     description:
       "We bring design, engineering and AI together to help ambitious startups turn complex challenges into working products.",
   },
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@thecodreal",
     creator: "@thecodreal",
-    title: "Codreal — Design, Engineering & AI Studio",
+    title: "Codreal | Design, Engineering & AI Studio",
     description:
       "Design, engineering, and AI for ambitious startups building useful digital products.",
     images: [`${siteUrl}/opengraph-image`],
