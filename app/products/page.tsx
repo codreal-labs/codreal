@@ -1,24 +1,69 @@
 import type { Metadata } from "next";
-import { siteUrl } from "../../config/site";
+import { siteName, siteTitle, siteUrl } from "../../config/site";
+
+const pageDescription =
+  "Explore products in the making at Codreal, a studio bringing design, engineering, and AI together.";
 
 export const metadata: Metadata = {
   title: "Products",
-  description:
-    "Explore products in the making at Codreal, a studio bringing design, engineering, and AI together.",
+  description: pageDescription,
   alternates: {
     canonical: "/products",
   },
   openGraph: {
+    type: "website",
+    locale: "en_US",
+    siteName,
     title: "Products in the making | Codreal",
-    description:
-      "Explore products in the making at Codreal, a studio bringing design, engineering, and AI together.",
+    description: pageDescription,
     url: `${siteUrl}/products`,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: siteTitle,
+      },
+    ],
   },
+  twitter: {
+    card: "summary_large_image",
+    site: "@thecodreal",
+    creator: "@thecodreal",
+    title: "Products in the making | Codreal",
+    description: pageDescription,
+    images: [`${siteUrl}/opengraph-image`],
+  },
+};
+
+const breadcrumbJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: siteName,
+      item: siteUrl,
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Products",
+      item: `${siteUrl}/products`,
+    },
+  ],
 };
 
 export default function ProductsPage() {
   return (
     <main className="flex-1 bg-white">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <style>{`
         .products-coming-soon {
           box-sizing: border-box;

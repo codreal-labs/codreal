@@ -1,0 +1,30 @@
+# Codreal
+
+> Codreal is a digital product studio and software lab bringing design, engineering, and AI together to help ambitious startups turn complex challenges into working products.
+
+- Website: https://codreal.studio
+- Contact: contact@codreal.studio
+- X: https://x.com/thecodreal
+- Instagram: https://www.instagram.com/codreal.co/
+- GitHub: https://github.com/codreal-labs
+
+## Pages
+
+- [Home](https://codreal.studio/): Overview of Codreal's services, featured works, and contact section.
+- [About](https://codreal.studio/about): About the Codreal software studio and product lab.
+- [Products](https://codreal.studio/products): Products currently in development at Codreal.
+
+## Capabilities
+
+- Product design and UI/UX
+- Web and mobile app development (Next.js, React, TypeScript)
+- AI-powered tools and workflow automation
+- SaaS product engineering and MVP launches
+
+## Featured Works
+
+- [Talefoot](https://talefoot.vercel.app): Location-based community storytelling with interactive walking trails, audio checkpoints, subtitles, and trail creation.
+- [Marksmith](https://marksmith-phi.vercel.app): AI-assisted handwritten work review that checks solutions step by step and explains mistakes.
+- [IntentFrame](https://intentframe.vercel.app): Website audit tool capturing desktop and mobile views to identify usability issues and suggest improvements.
+- [FlowPin](https://flowpin-opal.vercel.app): Human-approved feature-flag cleanup that maps dependencies, validates edits, and opens reviewable pull requests.
+- [Hear Ur Bias](https://github.com/waqas60/hear-ur-bias): Writing and speech feedback for spotting biased language, toxicity, and sentiment.
